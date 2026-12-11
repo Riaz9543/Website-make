@@ -1,7 +1,36 @@
+# Public website access
 User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /admin.js
 Disallow: /firebase-config.js
+
+# ChatGPT Search: allow discovery; keep admin/config files private
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /firebase-config.js
+
+# GPTBot is separate from ChatGPT Search and is not needed for search indexing
+User-agent: GPTBot
+Disallow: /
+
+# Claude Search and user-requested browsing
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /firebase-config.js
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /firebase-config.js
+
+# ClaudeBot is for model training, not search indexing
+User-agent: ClaudeBot
+Disallow: /
 
 Sitemap: https://kestrel-studio-wine.vercel.app/sitemap.xml
