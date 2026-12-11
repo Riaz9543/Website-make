@@ -435,6 +435,62 @@ textarea.form-control{min-height:118px;resize:vertical}
     transition-duration:.001ms !important;
   }
 }
+
+/* System theme: follow the visitor's device unless they choose manually. */
+:root{color-scheme:light dark}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b120e;--bg-soft:#111c16;--ink:#e7f0e9;--muted:#aab9af;
+    --green:#65c995;--green-dark:#8be0b0;--green-soft:#183a29;
+    --red:#ff8d85;--red-soft:#3a201f;--line:#293a30;--line-soft:#202f26;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.28);
+    --shadow-md:0 8px 28px rgba(0,0,0,.35);
+  }
+  :root:not([data-theme="light"]) body{background:var(--bg);color:var(--ink)}
+  :root:not([data-theme="light"]) .site-header,
+  :root:not([data-theme="light"]) .mobile-menu,
+  :root:not([data-theme="light"]) .hero-card,
+  :root:not([data-theme="light"]) .card-soft,
+  :root:not([data-theme="light"]) .work-card,
+  :root:not([data-theme="light"]) .empty-state,
+  :root:not([data-theme="light"]) .pay-note,
+  :root:not([data-theme="light"]) .form-card{background:var(--bg-soft);color:var(--ink)}
+  :root:not([data-theme="light"]) .btn-outline,
+  :root:not([data-theme="light"]) .lang-btn,
+  :root:not([data-theme="light"]) .menu-btn{background:#17241c;color:var(--ink);border-color:var(--line)}
+  :root:not([data-theme="light"]) .btn-outline:hover{background:var(--green-soft);color:var(--green-dark)}
+  :root:not([data-theme="light"]) .form-control,
+  :root:not([data-theme="light"]) .form-select{background:#101a14;color:var(--ink);border-color:var(--line)}
+  :root:not([data-theme="light"]) .form-control:focus,
+  :root:not([data-theme="light"]) .form-select:focus{background:#101a14;color:var(--ink)}
+  :root:not([data-theme="light"]) .form-control::placeholder{color:#91a297}
+  :root:not([data-theme="light"]) .plan__list li::before{background-color:var(--green-soft)}
+  :root:not([data-theme="light"]) .wa-float{border-color:#17241c}
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b120e;--bg-soft:#111c16;--ink:#e7f0e9;--muted:#aab9af;
+  --green:#65c995;--green-dark:#8be0b0;--green-soft:#183a29;
+  --red:#ff8d85;--red-soft:#3a201f;--line:#293a30;--line-soft:#202f26;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.28);--shadow-md:0 8px 28px rgba(0,0,0,.35);
+}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="dark"] .site-header,:root[data-theme="dark"] .mobile-menu,
+:root[data-theme="dark"] .hero-card,:root[data-theme="dark"] .card-soft,
+:root[data-theme="dark"] .work-card,:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .pay-note,:root[data-theme="dark"] .form-card{background:var(--bg-soft);color:var(--ink)}
+:root[data-theme="dark"] .btn-outline,:root[data-theme="dark"] .lang-btn,
+:root[data-theme="dark"] .menu-btn{background:#17241c;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .form-control,:root[data-theme="dark"] .form-select{background:#101a14;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .form-control:focus,:root[data-theme="dark"] .form-select:focus{background:#101a14;color:var(--ink)}
+:root[data-theme="dark"] .form-control::placeholder{color:#91a297}
+:root[data-theme="dark"] .wa-float{border-color:#17241c}
+.theme-btn{min-height:42px;min-width:42px;padding:8px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 .9rem inherit;cursor:pointer}
+.theme-btn:hover{border-color:var(--green);color:var(--green)}
+.theme-btn svg{display:block}
+@media(prefers-reduced-motion:no-preference){body,.site-header,.hero-card,.card-soft,.work-card,.form-card{transition:background-color .2s ease,color .2s ease,border-color .2s ease}}
+
 </style>
 </head>
 
@@ -464,6 +520,7 @@ textarea.form-control{min-height:118px;resize:vertical}
       </nav>
 
       <div class="header-actions">
+        <button class="theme-btn" type="button" id="themeToggle" aria-label="Switch colour theme" title="Use system theme" aria-pressed="false"><span id="themeIcon" aria-hidden="true">◐</span><span class="visually-hidden" id="themeLabel">System theme</span></button>
         <button class="lang-btn" type="button" id="langToggle" aria-label="Switch to English">English</button>
         <a class="btn-brand header-call" href="tel:+8801936244635" data-i18n="cta.call">কল করুন</a>
         <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">
