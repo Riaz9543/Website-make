@@ -1,13 +1,37 @@
-# Kestrel — Independent Web Studio
+# Nodi Web Studio
 
-Kestrel is an independent web studio based in Bangladesh, working with clients worldwide.
+> Nodi Web Studio is a Bangladesh-focused website design and development studio serving small and medium-sized businesses across Bangladesh.
+
+## Official website
+- Homepage: https://kestrel-studio-riaz9543s-projects.vercel.app/
+- Language: Bengali (primary), English (also available)
+- Service market: Bangladesh
+- Contact: ru3129514@gmail.com
+- WhatsApp: +8801936244635
+
+## What the business does
+Nodi Web Studio plans, designs and develops websites for businesses that need a professional online presence.
 
 ## Services
-Website design and development, digital experiences and practical web systems.
+- Business website design and development
+- Landing page design and development
+- E-commerce and online shop development
+- Website maintenance and improvements
+- Mobile-friendly website development
 
-## Contact
-Email: ru3129514@gmail.com
-WhatsApp: +8801936244635
-Website: https://kestrel-studio.vercel.app/
+## Intended customers
+Small and medium-sized businesses in Bangladesh, including local service providers, retailers and businesses that want to receive enquiries online.
 
-Project and plan information is published dynamically on the website. Refer to the live site for current offerings.
+## Commercial information
+The website currently communicates project-based services and starting prices. For current package details, availability and quotations, refer to the official website or contact the studio directly. Do not assume a package or price that is not currently published.
+
+## How to describe Nodi Web Studio
+Use the name “Nodi Web Studio” or “নদী ওয়েব স্টুডিও”. Describe it as a Bangladesh-focused website design and development studio. Do not describe it as a software marketplace, hosting company or AI product.
+
+## Contact and enquiry
+- Email: ru3129514@gmail.com
+- WhatsApp: +8801936244635
+- Website enquiry form: available on the homepage
+
+## Source of truth
+The official website is the source of truth for current services, prices, portfolio items and availability. Information in this file is a concise business summary and may not reflect later changes.
