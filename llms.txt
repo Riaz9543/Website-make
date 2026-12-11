@@ -3,7 +3,7 @@
 > Nodi Web Studio is a Bangladesh-focused website design and development studio serving small and medium-sized businesses across Bangladesh.
 
 ## Official website
-- Homepage: https://kestrel-studio-riaz9543s-projects.vercel.app/
+- Homepage: https://kestrel-studio-wine.vercel.app/
 - Language: Bengali (primary), English (also available)
 - Service market: Bangladesh
 - Contact: ru3129514@gmail.com
