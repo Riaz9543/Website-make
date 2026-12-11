@@ -1,9 +1,31 @@
 rules_version = '2';
 service cloud.firestore {
- match /databases/{database}/documents {
-  function signedIn(){return request.auth != null;}
-  match /siteConfig/{id} { allow read: if true; allow write: if signedIn(); }
-  match /projects/{id} { allow read: if resource.data.active == true; allow create,update,delete: if signedIn(); }
-  match /plans/{id} { allow read: if resource.data.active == true; allow create,update,delete: if signedIn(); }
- }
+  match /databases/{database}/documents {
+    // Replace this placeholder with your Firebase Auth admin user's UID.
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'REPLACE_WITH_ADMIN_UID';
+    }
+    match /projects/{id} {
+      allow read: if resource.data.active == true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /plans/{id} {
+      allow read: if resource.data.active == true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /siteConfig/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /leads/{id} {
+      allow create: if request.resource.data.keys().hasAll(['name','phone','service','message','lang','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^01[3-9][0-9]{8}$')
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1000;
+      allow read, update, delete: if isAdmin();
+    }
+  }
 }
