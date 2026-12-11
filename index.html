@@ -852,14 +852,7 @@ textarea.form-control{min-height:118px;resize:vertical}
    1. CONFIG
    ============================================================= */
 
-const FIREBASE_CONFIG = {
-  apiKey:            "YOUR_API_KEY",
-  authDomain:        "YOUR_PROJECT.firebaseapp.com",
-  projectId:         "YOUR_PROJECT_ID",
-  storageBucket:     "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "000000000000",
-  appId:             "1:000000000000:web:0000000000000000000000"
-};
+import { firebaseConfig as FIREBASE_CONFIG } from './firebase-config.js';
 
 const CONFIGURED = !/^YOUR_/.test(String(FIREBASE_CONFIG.apiKey || '')) && !/^YOUR_/.test(String(FIREBASE_CONFIG.projectId || ''));
 
