@@ -4,4 +4,4 @@ Disallow: /admin.html
 Disallow: /admin.js
 Disallow: /firebase-config.js
 
-Sitemap: https://kestrel-studio-riaz9543s-projects.vercel.app/sitemap.xml
+Sitemap: https://kestrel-studio-wine.vercel.app/sitemap.xml
