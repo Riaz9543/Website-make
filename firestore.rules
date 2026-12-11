@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null;}
+  match /siteConfig/{id} { allow read: if true; allow write: if signedIn(); }
+  match /projects/{id} { allow read: if resource.data.active == true; allow create,update,delete: if signedIn(); }
+  match /plans/{id} { allow read: if resource.data.active == true; allow create,update,delete: if signedIn(); }
+ }
+}
