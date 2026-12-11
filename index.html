@@ -9,7 +9,7 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0d5535">
 
-<link rel="canonical" href="https://nodi-web-studio.vercel.app/">
+
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="নদী ওয়েব স্টুডিও">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="নদী ওয়েব স্টুডিও — ব্যবসার জন্য দ্রুত ও নির্ভরযোগ্য ওয়েবসাইট">
 <meta property="og:description" content="বাংলাদেশের ছোট ও মাঝারি ব্যবসার জন্য ওয়েবসাইট, ল্যান্ডিং পেজ ও অনলাইন শপ। দাম শুরু ৳১২,০০০ থেকে।">
-<meta property="og:url" content="https://nodi-web-studio.vercel.app/">
+
 <meta property="og:image" content="https://nodi-web-studio.vercel.app/og-image.jpg">
 <meta property="og:image:alt" content="নদী ওয়েব স্টুডিও">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,6 @@
   "name": "নদী ওয়েব স্টুডিও",
   "alternateName": "Nodi Web Studio",
   "description": "বাংলাদেশের ছোট ও মাঝারি ব্যবসার জন্য ওয়েবসাইট, ল্যান্ডিং পেজ ও অনলাইন শপ।",
-  "url": "https://nodi-web-studio.vercel.app/",
   "telephone": "+8801936244635",
   "email": "ru3129514@gmail.com",
   "areaServed": { "@type": "Country", "name": "Bangladesh" },
@@ -1212,9 +1211,8 @@ async function loadPlans() {
     const fb = await firebase();
     if (!fb) { renderPlans(); return; }
     const { db, fs } = fb;
-    const snap = await fs.getDocs(fs.collection(db, 'plans'));
+    const snap = await fs.getDocs(fs.query(fs.collection(db, 'plans'), fs.where('active', '==', true)));
     state.plans = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-      .filter(p => p.active === true)
       .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
   } catch (err) {
     console.warn('[plans] could not load:', err);
@@ -1230,11 +1228,10 @@ async function loadProjects() {
     if (!fb) { state.loading = false; renderProjects(); return; }
 
     const { db, fs } = fb;
-    const snap = await fs.getDocs(fs.collection(db, 'projects'));
+    const snap = await fs.getDocs(fs.query(fs.collection(db, 'projects'), fs.where('active', '==', true)));
 
     state.projects = snap.docs
       .map(d => ({ id: d.id, ...d.data() }))
-      .filter(p => p.active !== false)
       .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
   } catch (err) {
     console.warn('[projects] could not load:', err);
