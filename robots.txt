@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Sitemap: https://kestrel-studio.vercel.app/sitemap.xml
+Disallow: /admin.js
+Disallow: /firebase-config.js
+
+Sitemap: https://kestrel-studio-riaz9543s-projects.vercel.app/sitemap.xml
