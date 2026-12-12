@@ -997,4 +997,108 @@ $('applyCouponBtn')?.addEventListener('click', () => {
     return;
   }
   const match = state.coupons.find(c => String(c.code || '').toUpperCase() === raw && c.active !== false);
-  if(match){
+  if(match){    state.appliedCoupon = match;
+    const label = match.type === 'fixed' ? `৳${match.value} off` : `${match.value}% off`;
+    fb.className = 'coupon-feedback ok';
+    fb.textContent = `Applied ${match.code} (${label}${match.note ? ' — ' + match.note : ''}).`;
+  } else {
+    state.appliedCoupon = null;
+    fb.className = 'coupon-feedback err';
+    fb.textContent = 'Coupon code not found or inactive.';
+  }
+});
+
+$('contactForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  if(String(data.get('website') || '').trim()) return;
+
+  const name = String(data.get('name') || '').trim();
+  const email = String(data.get('email') || '').trim();
+  const phone = String(data.get('phone') || '').replace(/\s+/g, '').trim();
+  const company = String(data.get('company') || '').trim();
+  const service = String(data.get('type') || '').trim();
+  const budget = String(data.get('budget') || '').trim();
+  const rawMessage = String(data.get('message') || '').trim();
+  const message = [
+    rawMessage,
+    company ? `Company: ${company}` : '',
+    email ? `Email: ${email}` : '',
+    budget ? `Budget: ${budget}` : ''
+  ].filter(Boolean).join('\n').slice(0, 1000);
+  const status = $('formStatus');
+
+  status.className = 'form-status';
+  status.textContent = '';
+
+  if(name.length < 2 || name.length > 60){
+    status.classList.add('err');
+    status.textContent = 'Name must be between 2 and 60 characters.';
+    return;
+  }
+  if(!/^01[3-9][0-9]{8}$/.test(phone)){
+    status.classList.add('err');
+    status.textContent = 'Enter a valid Bangladesh mobile number (01XXXXXXXXX).';
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    status.classList.add('err');
+    status.textContent = 'Please enter a valid email address.';
+    return;
+  }
+  if(!message){
+    status.classList.add('err');
+    status.textContent = 'Please add a short project description.';
+    return;
+  }
+
+  const targetEmail = state.content.contact_email || 'ru3129514@gmail.com';
+  const num = waNumber();
+  const waLines = [
+    `New project inquiry — Nodi Studio`,
+    ``,
+    `Name: ${name}`,
+    `Phone: ${phone}`,
+    `Email: ${email}`,
+    company ? `Company: ${company}` : null,
+    `Service: ${service}`,
+    `Budget: ${budget}`,
+    ``,
+    `Project details:`,
+    rawMessage
+  ].filter(v => v !== null).join('\n');
+
+  try{
+    // Public lead creation is allowed by the supplied Firestore rules.
+    await addDoc(collection(db, 'leads'), {
+      name,
+      phone,
+      service,
+      message,
+      lang: 'en',
+      createdAt: serverTimestamp()
+    });
+  }catch(err){
+    console.error('[lead submission]', err);
+    status.classList.add('err');
+    status.textContent = 'We could not save your inquiry. Please contact us directly on WhatsApp or email.';
+    return;
+  }
+
+  const waUrl = `https://wa.me/${num}?text=${encodeURIComponent(waLines)}`;
+  window.open(waUrl, '_blank', 'noopener');
+
+  status.classList.add('ok');
+  status.innerHTML = `
+    <strong>Your inquiry has been saved. Opening WhatsApp…</strong><br>
+    If it didn't open, tap:
+    <a href="${esc(waUrl)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Continue on WhatsApp →</a>
+    &nbsp;·&nbsp;
+    <a href="mailto:${esc(targetEmail)}?subject=${encodeURIComponent('Project inquiry — ' + service + ' — ' + name)}&body=${encodeURIComponent(waLines)}" style="color:inherit;text-decoration:underline">Send via email →</a>
+  `;
+
+  setTimeout(() => e.target.reset(), 1500);
+});
+</script>
+</body>
+</html>
