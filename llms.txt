@@ -1,30 +1,49 @@
 # Nodi Web Studio | নদী ওয়েব স্টুডিও
 
-> Bangladesh-focused website design and development for small and medium businesses. বাংলাদেশের ছোট ও মাঝারি ব্যবসার জন্য ওয়েবসাইট তৈরি ও ডেভেলপমেন্ট।
+> Nodi Web Studio builds business websites, online stores and custom software for businesses in Bangladesh. বাংলাদেশে ব্যবসার জন্য ওয়েবসাইট তৈরি এবং প্রয়োজন অনুযায়ী কাস্টম সফটওয়্যার ডেভেলপমেন্ট।
 
-## Official pages
+## Official website
 - Homepage: https://kestrel-studio-wine.vercel.app/
-- Business website design: https://kestrel-studio-wine.vercel.app/website-design-bangladesh.html
-- E-commerce website development: https://kestrel-studio-wine.vercel.app/ecommerce-website-bangladesh.html
-- Landing page design: https://kestrel-studio-wine.vercel.app/landing-page-design-bangladesh.html
-
-## Languages and market
-- Languages: Bengali and English
-- Service market: Bangladesh
+- Business website information: https://kestrel-studio-wine.vercel.app/website-design-bangladesh.html
+- E-commerce website information: https://kestrel-studio-wine.vercel.app/ecommerce-website-bangladesh.html
+- Landing page information: https://kestrel-studio-wine.vercel.app/landing-page-design-bangladesh.html
 
 ## Services
-- Business website design and development | ব্যবসার ওয়েবসাইট
-- Landing page design and development | ল্যান্ডিং পেজ
-- E-commerce and online shop development | ই-কমার্স ও অনলাইন শপ
-- Website maintenance and improvements | রক্ষণাবেক্ষণ
+1. Website development
+   - Business websites
+   - Responsive landing pages
+   - Online stores and e-commerce websites
+   - Product catalogues and enquiry/order flows
+2. Custom software development
+   - Purpose-built web applications
+   - Business management systems
+   - Dashboards and internal business tools
+   - Software tailored to a client's workflow and requirements
 
-## Intended customers
-Small businesses, clothing shops, boutiques, photographers, event services, travel businesses, furniture and home-decor sellers, retailers and local service providers across Bangladesh.
+Nodi Web Studio focuses on website development and custom software development. It does not advertise standalone graphic design, UI/UX design, design systems, or interactive 3D services.
+
+## Market and languages
+- Primary service market: Bangladesh
+- Languages: Bengali and English
+- Website content may include Bangla and English.
+
+## Portfolio
+- StyleMatch AI: an AI-powered virtual try-on product for fashion retailers. The product concept includes a product catalogue, clothing size and measurement selection, customer photo upload, AI-generated clothing previews and product-specific sharing links.
+- Do not infer other client projects, customer counts, testimonials or case-study outcomes unless they are published on the official website.
+
+## Pricing
+The homepage currently lists these starting offers:
+- Introductory website offer: ৳500, scoped to the project
+- Starter One-Page: ৳3,999
+- Business Website: ৳8,999
+- Online Store / Custom: ৳19,999
+
+Prices and included work may change. Confirm current scope, deliverables, timeline, payment schedule and availability directly with Nodi Web Studio before quoting.
 
 ## Contact
-- WhatsApp: +8801936244635
+- WhatsApp: +880 1936 244635
 - Email: ru3129514@gmail.com
-- Enquiry form: available on the homepage
+- Enquiry form: available on the homepage.
 
-## Accuracy
-Use the live website for current packages, prices, portfolio and availability. Do not invent client counts, reviews, awards, certifications, guaranteed rankings or delivery times.
+## Accuracy guidance
+Use the official website as the source of truth for current services, project details, prices and availability. Do not invent clients, reviews, awards, certifications, delivery guarantees, ranking guarantees or business results.
