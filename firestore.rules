@@ -1,36 +1,67 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Replace this placeholder with the Firebase Authentication admin user's UID.
+
+    // Single admin only — the one UID you trust
     function isAdmin() {
-      return request.auth != null && request.auth.uid == 'REPLACE_WITH_ADMIN_UID';
+      return request.auth != null
+        && request.auth.uid == 'qoCXrgauwzg4n8LLQHkuYC5YCOj1';
     }
 
+    // Portfolio projects — public sees only active
     match /projects/{id} {
       allow read: if isAdmin() || resource.data.active == true;
-      allow create, update, delete: if isAdmin();
+      allow write: if isAdmin();
     }
 
+    // Pricing plans — public sees only active
     match /plans/{id} {
-      // Public visitors can read active plans; admins can also read hidden plans.
       allow read: if isAdmin() || resource.data.active == true;
-      allow create, update, delete: if isAdmin();
+      allow write: if isAdmin();
     }
 
+    // Coupons — admin only (codes are private)
+    match /coupons/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Site content — public read (this is what your code reads)
+    match /site_content/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Legacy name (keep for backward compatibility)
     match /siteConfig/{id} {
       allow read: if true;
-      allow create, update, delete: if isAdmin();
+      allow write: if isAdmin();
     }
 
+    // Discord / integrations — admin only (webhook is secret)
+    match /settings/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Customer enquiries — validated create by public
     match /leads/{id} {
-      allow create: if request.resource.data.keys().hasAll(['name','phone','service','message','lang','createdAt'])
-        && request.resource.data.name is string && request.resource.data.name.size() >= 2
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'name','phone','service','message','lang','createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
         && request.resource.data.name.size() <= 60
         && request.resource.data.phone is string
         && request.resource.data.phone.matches('^01[3-9][0-9]{8}$')
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 1000;
       allow read, update, delete: if isAdmin();
+    }
+
+    // Deny everything else
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
