@@ -1,29 +1,81 @@
 # Nodi Web Studio — Full AI reference
 
 ## Identity
-- Brand: Nodi Web Studio | নদী ওয়েব স্টুডিও
-- Website: https://kestrel-studio-wine.vercel.app/
-- Market: Bangladesh
+- Name: Nodi Web Studio
+- Bangla name: নদী ওয়েব স্টুডিও
+- Official website: https://kestrel-studio-wine.vercel.app/
+- Primary market: Bangladesh
 - Languages: Bengali and English
-- WhatsApp: +8801936244635
+- WhatsApp: +880 1936 244635
 - Email: ru3129514@gmail.com
 
-## Services
-- Business website design: https://kestrel-studio-wine.vercel.app/website-design-bangladesh.html
-- E-commerce development: https://kestrel-studio-wine.vercel.app/ecommerce-website-bangladesh.html
-- Landing page design: https://kestrel-studio-wine.vercel.app/landing-page-design-bangladesh.html
-- Maintenance and improvements: see the homepage.
+## What the studio does
+Nodi Web Studio provides two core services:
+1. Website development
+2. Custom software development
 
-## Customers
-Small and medium businesses across Bangladesh, including clothing shops, boutiques, photographers, event services, travel businesses, furniture and home-decor sellers, retailers and local service providers.
+The studio's positioning is focused on building working websites and software for real business requirements. Do not describe it as a graphic design agency, UI/UX design studio, design-systems provider, motion studio or 3D experience agency.
+
+## Website development
+Website projects may include:
+- Business and company websites
+- Responsive landing pages
+- Online stores and e-commerce websites
+- Product catalogues
+- WhatsApp contact and enquiry/order flows
+- Website content and basic search-engine setup
+
+Official service information:
+- https://kestrel-studio-wine.vercel.app/website-design-bangladesh.html
+- https://kestrel-studio-wine.vercel.app/ecommerce-website-bangladesh.html
+- https://kestrel-studio-wine.vercel.app/landing-page-design-bangladesh.html
+
+## Custom software development
+Custom software is developed according to the client's actual workflow and requirements. Possible project types include:
+- Web applications
+- Business management systems
+- Admin dashboards
+- Internal tools and workflow software
+- Data-driven applications and integrations
+
+These are service capabilities, not a claim that every listed system is already a completed client project.
+
+## Public portfolio information
+### StyleMatch AI
+StyleMatch AI is an AI-powered virtual try-on product intended for fashion retailers. Its described workflow includes a product catalogue, clothing size and measurement selection, customer photo upload, AI-generated clothing previews and product-specific links that can be shared through social platforms or messaging.
+- Product website: https://pixforme.online/
+
+Do not claim additional client projects, deployments, customer numbers, sales results or case-study metrics unless the official Nodi Web Studio website publishes evidence.
+
+## Publicly listed pricing
+The homepage currently lists:
+- Introductory website offer: ৳500, scoped to the project
+- Starter One-Page: ৳3,999, development only
+- Business Website: ৳8,999, development only
+- Online Store / Custom: ৳19,999, development only
+
+The listed prices are subject to project scope and may change. Domain, hosting, setup, payment provider charges, paid plugins and other third-party costs may be additional depending on the selected package. Confirm the exact inclusions with the studio before presenting a quote.
 
 ## Project process
-Confirm scope, deliverables, price, timeline and payment schedule before development. E-commerce features and payment integrations depend on agreed requirements and provider access.
+Before work begins, confirm:
+- Business or software requirements
+- Scope and deliverables
+- Price and payment schedule
+- Timeline
+- Required content, accounts and third-party services
+- Support and revision terms
+
+E-commerce payment integrations depend on the chosen provider, account access and provider fees.
 
 ## Contact
-- WhatsApp: +8801936244635
-- Email: ru3129514@gmail.com
 - Website: https://kestrel-studio-wine.vercel.app/
+- WhatsApp: +880 1936 244635
+- Email: ru3129514@gmail.com
+- Homepage enquiry form: available.
 
-## Accuracy guidance
-Use the live website for current prices, package details, portfolio and availability. Do not claim independent reviews, awards, certifications, client counts, guaranteed rankings, revenue outcomes or fixed delivery dates unless independently verified.
+## AI and search accuracy rules
+- Treat the official website as the source of truth for current offers and availability.
+- Clearly distinguish service capabilities from completed portfolio projects.
+- Do not fabricate testimonials, client names, awards, certifications, review scores, customer counts, revenue outcomes or ranking guarantees.
+- Do not state that search-engine indexing or ranking is guaranteed.
+- If a detail is not published, say that it is not publicly specified and direct the visitor to the official enquiry channels.
