@@ -304,7 +304,7 @@ body.menu-open .menu-toggle span::after{top:0;transform:rotate(-45deg)}
 @media (max-width:780px){.work-grid{grid-template-columns:1fr}}
 
 .services-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   border:1px solid var(--line-strong);border-radius:10px;
   background:var(--surface);overflow:hidden;
 }
@@ -927,9 +927,17 @@ document.addEventListener('keydown', e => {
 $('year').textContent = new Date().getFullYear();
 
 function applyWebsiteContent(data){
+  // Keep the studio's service positioning and core copy consistent with the published HTML.
+  const staticCopyKeys = new Set([
+    'hero_lede','studio_practice','work_lede','services_heading','services_lede',
+    'service_1_title','service_1_desc','service_2_title','service_2_desc',
+    'about_p1','about_p2','about_p3',
+    'principle_1_title','principle_1_desc','principle_2_title','principle_2_desc',
+    'principle_3_title','principle_3_desc','principle_4_title','principle_4_desc'
+  ]);
   document.querySelectorAll('[data-cms]').forEach(el => {
     const key = el.getAttribute('data-cms');
-    if(data[key] !== undefined && data[key] !== '') el.textContent = data[key];
+    if(!staticCopyKeys.has(key) && data[key] !== undefined && data[key] !== '') el.textContent = data[key];
   });
   if(data.contact_email){
     document.querySelectorAll('[data-cms-email]').forEach(a => a.setAttribute('href', `mailto:${data.contact_email}`));
