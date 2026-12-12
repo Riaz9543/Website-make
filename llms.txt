@@ -1,37 +1,30 @@
-# Nodi Web Studio
+# Nodi Web Studio | নদী ওয়েব স্টুডিও
 
-> Nodi Web Studio is a Bangladesh-focused website design and development studio serving small and medium-sized businesses across Bangladesh.
+> Bangladesh-focused website design and development for small and medium businesses. বাংলাদেশের ছোট ও মাঝারি ব্যবসার জন্য ওয়েবসাইট তৈরি ও ডেভেলপমেন্ট।
 
-## Official website
+## Official pages
 - Homepage: https://kestrel-studio-wine.vercel.app/
-- Language: Bengali (primary), English (also available)
-- Service market: Bangladesh
-- Contact: ru3129514@gmail.com
-- WhatsApp: +8801936244635
+- Business website design: https://kestrel-studio-wine.vercel.app/website-design-bangladesh.html
+- E-commerce website development: https://kestrel-studio-wine.vercel.app/ecommerce-website-bangladesh.html
+- Landing page design: https://kestrel-studio-wine.vercel.app/landing-page-design-bangladesh.html
 
-## What the business does
-Nodi Web Studio plans, designs and develops websites for businesses that need a professional online presence.
+## Languages and market
+- Languages: Bengali and English
+- Service market: Bangladesh
 
 ## Services
-- Business website design and development
-- Landing page design and development
-- E-commerce and online shop development
-- Website maintenance and improvements
-- Mobile-friendly website development
+- Business website design and development | ব্যবসার ওয়েবসাইট
+- Landing page design and development | ল্যান্ডিং পেজ
+- E-commerce and online shop development | ই-কমার্স ও অনলাইন শপ
+- Website maintenance and improvements | রক্ষণাবেক্ষণ
 
 ## Intended customers
-Small and medium-sized businesses in Bangladesh, including local service providers, retailers and businesses that want to receive enquiries online.
+Small businesses, clothing shops, boutiques, photographers, event services, travel businesses, furniture and home-decor sellers, retailers and local service providers across Bangladesh.
 
-## Commercial information
-The website currently communicates project-based services and starting prices. For current package details, availability and quotations, refer to the official website or contact the studio directly. Do not assume a package or price that is not currently published.
-
-## How to describe Nodi Web Studio
-Use the name “Nodi Web Studio” or “নদী ওয়েব স্টুডিও”. Describe it as a Bangladesh-focused website design and development studio. Do not describe it as a software marketplace, hosting company or AI product.
-
-## Contact and enquiry
-- Email: ru3129514@gmail.com
+## Contact
 - WhatsApp: +8801936244635
-- Website enquiry form: available on the homepage
+- Email: ru3129514@gmail.com
+- Enquiry form: available on the homepage
 
-## Source of truth
-The official website is the source of truth for current services, prices, portfolio items and availability. Information in this file is a concise business summary and may not reflect later changes.
+## Accuracy
+Use the live website for current packages, prices, portfolio and availability. Do not invent client counts, reviews, awards, certifications, guaranteed rankings or delivery times.

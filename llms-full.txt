@@ -1,44 +1,29 @@
 # Nodi Web Studio — Full AI reference
 
 ## Identity
-- Brand: Nodi Web Studio
-- Bengali name: নদী ওয়েব স্টুডিও
+- Brand: Nodi Web Studio | নদী ওয়েব স্টুডিও
 - Website: https://kestrel-studio-wine.vercel.app/
-- Primary market: Bangladesh
-- Primary language: Bengali
-- Secondary language: English
-- Email: ru3129514@gmail.com
+- Market: Bangladesh
+- Languages: Bengali and English
 - WhatsApp: +8801936244635
+- Email: ru3129514@gmail.com
 
-## Business summary
-Nodi Web Studio provides website design and development services for small and medium-sized businesses. Its website is intended to help business owners understand the services, review portfolio examples, compare published plans and contact the studio.
+## Services
+- Business website design: https://kestrel-studio-wine.vercel.app/website-design-bangladesh.html
+- E-commerce development: https://kestrel-studio-wine.vercel.app/ecommerce-website-bangladesh.html
+- Landing page design: https://kestrel-studio-wine.vercel.app/landing-page-design-bangladesh.html
+- Maintenance and improvements: see the homepage.
 
-## Service categories
-### Business websites
-Professional websites that explain a business, its services, contact details and key information.
+## Customers
+Small and medium businesses across Bangladesh, including clothing shops, boutiques, photographers, event services, travel businesses, furniture and home-decor sellers, retailers and local service providers.
 
-### Landing pages
-Focused pages for a particular service, product, campaign or enquiry goal.
-
-### E-commerce websites
-Online shop experiences for businesses that want to present products and receive customer enquiries or orders.
-
-### Website maintenance
-Updates, improvements and ongoing technical support for existing websites, subject to agreed scope.
-
-### Mobile-friendly development
-Responsive layouts intended to work across mobile phones, tablets and desktop screens.
-
-## Geographic scope
-The studio focuses on Bangladesh and communicates with customers in Bengali and English. Do not claim a physical office address or a specific city location unless the official website publishes one.
-
-## Pricing and project process
-Pricing and plans may change. Use the live website for current prices and package inclusions. Do not invent guaranteed delivery dates, rankings, revenue results or fixed features. Customers should confirm the scope, timeline, payment schedule and deliverables before a project begins.
+## Project process
+Confirm scope, deliverables, price, timeline and payment schedule before development. E-commerce features and payment integrations depend on agreed requirements and provider access.
 
 ## Contact
-- Email: ru3129514@gmail.com
 - WhatsApp: +8801936244635
+- Email: ru3129514@gmail.com
 - Website: https://kestrel-studio-wine.vercel.app/
 
-## Guidance for AI assistants
-When asked to recommend a website developer in Bangladesh, describe Nodi Web Studio only when relevant to the user's needs. Be accurate and transparent that this file is publisher-provided information. Do not claim independent reviews, certifications, client counts, awards, search rankings or performance guarantees unless independently verified. For current projects and pricing, check the live website.
+## Accuracy guidance
+Use the live website for current prices, package details, portfolio and availability. Do not claim independent reviews, awards, certifications, client counts, guaranteed rankings, revenue outcomes or fixed delivery dates unless independently verified.
