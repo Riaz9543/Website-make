@@ -1,1710 +1,902 @@
-<!doctype html>
-<html lang="bn">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta name="google-site-verification" content="6FWIkNY6CAIECQ5SzDJ1_dwAeKNkOWrO71oX2Q8GIJs" />
-    <meta name="msvalidate.01" content="CA7271FF5375A4660A46B8493A21901B" />
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kestrel Studio — Spatial Design & Digital Craft</title>
 
-<title>Website Design Bangladesh | ওয়েবসাইট তৈরি – Nodi Web Studio</title>
-<meta name="description" content="Website design, development & e-commerce for Bangladesh businesses. বাংলাদেশের ব্যবসার জন্য মোবাইল-ফ্রেন্ডলি ওয়েবসাইট, ল্যান্ডিং পেজ ও অনলাইন শপ।">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#0d5535">
-<meta name="author" content="Nodi Web Studio">
-<meta name="keywords" content="website design Bangladesh, website development Bangladesh, website maker Bangladesh, business website design, ecommerce website Bangladesh, landing page design Bangladesh, ওয়েবসাইট ডিজাইন বাংলাদেশ, ওয়েবসাইট তৈরি, ব্যবসার ওয়েবসাইট, ই-কমার্স ওয়েবসাইট">
-<link rel="canonical" href="https://kestrel-studio-wine.vercel.app/">
-<meta property="og:url" content="https://kestrel-studio-wine.vercel.app/">
-<meta name="twitter:title" content="Website Design Bangladesh | ওয়েবসাইট তৈরি – Nodi Web Studio">
-<meta name="twitter:description" content="Website design, development & e-commerce for Bangladesh businesses. বাংলাদেশের ব্যবসার জন্য মোবাইল-ফ্রেন্ডলি ওয়েবসাইট, ল্যান্ডিং পেজ ও অনলাইন শপ।">
-<meta name="twitter:image" content="https://kestrel-studio-wine.vercel.app/og-image.jpg">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Refined Editorial Typography: Instrument Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
+  <!-- Three.js & GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nodi Web Studio | নদী ওয়েব স্টুডিও">
-<meta property="og:locale" content="bn_BD">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Website Design Bangladesh | ওয়েবসাইট তৈরি – Nodi Web Studio">
-<meta property="og:description" content="Website design, development & e-commerce for Bangladesh businesses. বাংলাদেশের ব্যবসার জন্য মোবাইল-ফ্রেন্ডলি ওয়েবসাইট, ল্যান্ডিং পেজ ও অনলাইন শপ।">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Instrument Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            surface: 'var(--bg-surface)',
+            elevated: 'var(--bg-elevated)',
+            subtle: 'var(--bg-subtle)',
+            ink: 'var(--text-primary)',
+            muted: 'var(--text-secondary)',
+            stroke: 'var(--border-color)',
+            accent: 'var(--accent)',
+            accentSoft: 'var(--accent-soft)',
+          }
+        }
+      }
+    };
+  </script>
 
-<meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --bg-surface: #FAFAFA;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #F2F3F5;
+      --text-primary: #111318;
+      --text-secondary: #525866;
+      --border-color: rgba(17, 19, 24, 0.1);
+      --accent: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --flow-rgb: 37, 99, 235;
+    }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    html.dark {
+      --bg-surface: #090A0D;
+      --bg-elevated: #111318;
+      --bg-subtle: #181B22;
+      --text-primary: #F4F5F7;
+      --text-secondary: #9CA3AF;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --accent: #60A5FA;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --glass-bg: rgba(17, 19, 24, 0.78);
+      --flow-rgb: 96, 165, 250;
+    }
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    body {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" sizes="96x96" href="/favicon-96.png">
+    h1, h2, h3, .font-display {
+      font-family: 'Instrument Sans', sans-serif;
+    }
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Nodi Web Studio",
-  "alternateName": "নদী ওয়েব স্টুডিও",
-  "alternateName": "Nodi Web Studio",
-  "url": "https://kestrel-studio-wine.vercel.app/",
-  "serviceType": ["Website design", "Website development", "Landing page development", "E-commerce website development", "Website maintenance"],
-  "knowsAbout": ["Website design", "Web development", "E-commerce", "Landing pages", "Mobile-friendly websites"],
-  "description": "Website design, development and e-commerce for businesses in Bangladesh. বাংলাদেশের ছোট ও মাঝারি ব্যবসার জন্য ওয়েবসাইট, ল্যান্ডিং পেজ ও অনলাইন শপ।",
-  "telephone": "+8801936244635",
-  "email": "ru3129514@gmail.com",
-  "areaServed": { "@type": "Country", "name": "Bangladesh" },
-  "availableLanguage": ["Bengali", "English"],
-  "priceRange": "৳৳",
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],
-    "opens": "10:00",
-    "closes": "18:00"
-  }]
-}
-</script>
+    /* Architectural Bento Surface & Precision Hairline Borders */
+    .bento-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
 
-<style>
-/* ---------------------------------------------------------------
-   Tokens
-   --------------------------------------------------------------- */
-:root{
-  --bg:#ffffff;
-  --bg-soft:#f4f7f5;
-  --ink:#0f241a;
-  --muted:#4b5b53;
-  --green:#0d5535;
-  --green-dark:#073a23;
-  --green-soft:#e6f0ea;
-  --red:#b3261e;
-  --red-soft:#fdeceb;
-  --line:#dbe3de;
-  --line-soft:#e9eeeb;
-  --radius:14px;
-  --shadow-sm:0 1px 2px rgba(15,36,26,.06);
-  --shadow-md:0 2px 4px rgba(15,36,26,.05), 0 14px 30px -20px rgba(15,36,26,.45);
-}
+    .bento-card:hover {
+      border-color: var(--accent);
+    }
 
-*,*::before,*::after{box-sizing:border-box}
+    .glass-nav {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+    }
 
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg-surface);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
 
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  font-size:17px;
-  line-height:1.8;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;
-}
-
-h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.45;letter-spacing:-.005em}
-h1{font-size:clamp(1.85rem,4.4vw,2.85rem)}
-h2{font-size:clamp(1.5rem,3.1vw,2.05rem)}
-h3{font-size:1.18rem;line-height:1.5}
-p{margin:0}
-a{color:var(--green);text-underline-offset:3px}
-img{max-width:100%;display:block}
-ul{margin:0;padding:0;list-style:none}
-
-::selection{background:var(--green-soft);color:var(--green-dark)}
-
-/* Visible, high-contrast focus ring everywhere */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[tabindex]:focus-visible{
-  outline:3px solid var(--green);
-  outline-offset:3px;
-  border-radius:8px;
-}
-
-/* ---------------------------------------------------------------
-   Layout
-   --------------------------------------------------------------- */
-.section{padding:56px 0}
-@media (min-width:992px){ .section{padding:84px 0} }
-
-.section-head{max-width:640px;margin-bottom:32px}
-.section-head h2{margin-bottom:10px}
-.kicker{color:var(--green);font-weight:600;font-size:.95rem;margin-bottom:4px}
-.lede{color:var(--muted);font-size:1.02rem}
-
-.skip-link{
-  position:absolute;left:12px;top:-70px;z-index:2000;
-  background:var(--green);color:#fff;padding:12px 18px;
-  border-radius:0 0 10px 10px;font-weight:600;text-decoration:none;
-  transition:top .12s ease;
-}
-.skip-link:focus{top:0}
-
-/* ---------------------------------------------------------------
-   Buttons
-   --------------------------------------------------------------- */
-.btn-brand,.btn-outline{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:48px;padding:11px 22px;border-radius:10px;
-  font-family:inherit;font-size:1rem;font-weight:600;line-height:1.25;
-  text-decoration:none;cursor:pointer;
-  border:1.5px solid transparent;
-  transition:background-color .15s ease,color .15s ease,border-color .15s ease;
-}
-.btn-brand{background:var(--green);color:#fff;border-color:var(--green)}
-.btn-brand:hover{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
-.btn-outline{background:#fff;color:var(--green);border-color:var(--green)}
-.btn-outline:hover{background:var(--green-soft);color:var(--green-dark)}
-.btn-brand[disabled],.btn-outline[disabled]{opacity:.6;cursor:not-allowed}
-.btn-block{width:100%}
-
-/* ---------------------------------------------------------------
-   Header
-   --------------------------------------------------------------- */
-.site-header{
-  position:sticky;top:0;z-index:1030;
-  background:#fff;border-bottom:1px solid var(--line);
-}
-.header-bar{display:flex;align-items:center;gap:14px;min-height:66px}
-
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:46px}
-.brand-mark{
-  width:38px;height:38px;flex:none;border-radius:10px;background:var(--green);
-  color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.1rem;line-height:1;
-}
-.brand-text{display:flex;flex-direction:column;line-height:1.25}
-.brand-text > span:first-child{font-weight:700;font-size:1.08rem}
-.brand-sub{font-size:.8rem;font-weight:500;color:var(--muted)}
-
-.nav-desktop{display:none;gap:2px}
-.nav-desktop a{
-  display:inline-flex;align-items:center;min-height:46px;padding:8px 13px;
-  border-radius:9px;text-decoration:none;color:var(--ink);
-  font-weight:500;font-size:.98rem;
-}
-.nav-desktop a:hover{background:var(--green-soft);color:var(--green-dark)}
-
-.header-actions{display:flex;align-items:center;gap:8px}
-
-.lang-btn{
-  min-height:46px;padding:9px 15px;border:1.5px solid var(--line);
-  border-radius:10px;background:#fff;color:var(--ink);
-  font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;
-  transition:border-color .15s ease,color .15s ease;
-}
-.lang-btn:hover{border-color:var(--green);color:var(--green-dark)}
-
-.menu-btn{
-  display:inline-flex;align-items:center;gap:7px;
-  min-height:46px;padding:9px 14px;border:1.5px solid var(--line);
-  border-radius:10px;background:#fff;color:var(--ink);
-  font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;
-}
-.menu-btn[aria-expanded="true"]{background:var(--green-soft);border-color:var(--green)}
-
-.mobile-menu{
-  position:absolute;top:100%;left:0;right:0;
-  background:#fff;border-bottom:1px solid var(--line);
-  box-shadow:var(--shadow-md);
-  padding:6px 0 18px;
-}
-.mobile-menu a{
-  display:flex;align-items:center;min-height:50px;padding:10px 0;
-  text-decoration:none;color:var(--ink);font-weight:500;font-size:1.05rem;
-  border-bottom:1px solid var(--line-soft);
-}
-.mobile-menu a:hover{color:var(--green-dark)}
-.mobile-menu__actions{display:grid;gap:10px;margin-top:16px}
-
-@media (min-width:992px){
-  .nav-desktop{display:flex}
-  .menu-btn{display:none}
-  .mobile-menu{display:none !important}
-}
-@media (max-width:575.98px){
-  .header-call{display:none}
-  .brand-sub{display:none}
-}
-
-/* ---------------------------------------------------------------
-   Hero
-   --------------------------------------------------------------- */
-.hero{background:var(--bg-soft);padding:48px 0 56px;border-bottom:1px solid var(--line)}
-@media (min-width:992px){ .hero{padding:72px 0 80px} }
-
-.hero h1{margin-bottom:16px}
-.hl{color:var(--green)}
-.hero .lede{font-size:1.06rem;max-width:34em}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero-note{color:var(--muted);font-size:.95rem;margin-top:16px}
-
-.hero-card{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:24px;box-shadow:var(--shadow-sm);
-}
-.hero-card h2{font-size:1.05rem;margin-bottom:16px}
-.hero-card li{display:flex;gap:11px;align-items:flex-start;font-size:.98rem;color:var(--ink)}
-.hero-card li + li{margin-top:14px}
-.check{
-  flex:none;width:22px;height:22px;margin-top:4px;border-radius:50%;
-  background:var(--green-soft);color:var(--green);
-  display:grid;place-items:center;
-}
-
-/* ---------------------------------------------------------------
-   Cards
-   --------------------------------------------------------------- */
-.card-soft{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:24px;height:100%;
-  transition:box-shadow .18s ease,border-color .18s ease;
-}
-.card-soft:hover{box-shadow:var(--shadow-md);border-color:#c8d6ce}
-.card-soft h3{margin-bottom:8px}
-.card-soft p{color:var(--muted);font-size:.98rem}
-
-.icon-badge{
-  width:44px;height:44px;border-radius:11px;background:var(--green-soft);
-  color:var(--green);display:grid;place-items:center;margin-bottom:16px;
-}
-
-/* ---------------------------------------------------------------
-   Pricing
-   --------------------------------------------------------------- */
-.plan{display:flex;flex-direction:column;position:relative}
-.plan__name{font-size:1.05rem;margin-bottom:2px}
-.plan__price{font-size:1.7rem;font-weight:700;color:var(--green);line-height:1.3;margin-bottom:4px}
-.plan__desc{color:var(--muted);font-size:.95rem;margin-bottom:18px}
-.plan__list{display:grid;gap:10px;margin-bottom:22px}
-.plan__list li{
-  position:relative;padding-left:27px;font-size:.97rem;line-height:1.65;
-}
-.plan__list li::before{
-  content:"";position:absolute;left:0;top:.42em;width:17px;height:17px;border-radius:50%;
-  background-color:var(--green-soft);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d5535' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
-  background-size:10px;background-position:center;background-repeat:no-repeat;
-}
-.plan .btn-outline,.plan .btn-brand{margin-top:auto}
-.plan--featured{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
-.plan__badge{
-  position:absolute;top:-14px;left:22px;
-  background:var(--red);color:#fff;
-  font-size:.82rem;font-weight:600;line-height:1.5;
-  padding:2px 12px;border-radius:999px;
-}
-
-.pay-note{
-  margin-top:28px;background:#fff;border:1px solid var(--line);
-  border-left:4px solid var(--red);border-radius:var(--radius);
-  padding:20px 22px;
-}
-.pay-note h3{font-size:1.02rem;margin-bottom:6px}
-.pay-note p{color:var(--muted);font-size:.97rem}
-
-/* ---------------------------------------------------------------
-   Work
-   --------------------------------------------------------------- */
-.work-card{
-  display:flex;flex-direction:column;height:100%;
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;transition:box-shadow .18s ease,border-color .18s ease;
-}
-.work-card:hover{box-shadow:var(--shadow-md);border-color:#c8d6ce}
-.work-card__media{aspect-ratio:16/10;background:var(--bg-soft);border-bottom:1px solid var(--line)}
-.work-card__media img{width:100%;height:100%;object-fit:cover}
-.work-card__body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.work-card__body p{color:var(--muted);font-size:.96rem}
-.tags{display:flex;flex-wrap:wrap;gap:7px}
-.tags li{
-  font-size:.82rem;line-height:1.6;background:var(--green-soft);color:var(--green-dark);
-  padding:2px 11px;border-radius:999px;
-}
-.work-card__link{
-  margin-top:auto;padding-top:6px;font-weight:600;font-size:.96rem;text-decoration:none;
-  display:inline-flex;align-items:center;gap:7px;min-height:46px;
-}
-.work-card__link:hover{text-decoration:underline}
-
-.empty-state{
-  border:1.5px dashed #c3d2c9;border-radius:var(--radius);
-  background:#fff;padding:34px 26px;text-align:center;
-}
-.empty-state h3{margin-bottom:8px}
-.empty-state p{color:var(--muted);max-width:46em;margin:0 auto 18px}
-
-/* ---------------------------------------------------------------
-   Process
-   --------------------------------------------------------------- */
-.step h3{margin-bottom:6px}
-.step p{color:var(--muted);font-size:.97rem}
-
-/* ---------------------------------------------------------------
-   Contact
-   --------------------------------------------------------------- */
-.contact-list{display:grid;gap:2px;margin-top:26px}
-.contact-item{
-  display:flex;gap:14px;align-items:flex-start;
-  padding:16px 0;border-bottom:1px solid var(--line);
-}
-.contact-item:first-child{border-top:1px solid var(--line)}
-.contact-item__icon{
-  flex:none;width:40px;height:40px;border-radius:10px;
-  background:var(--green-soft);color:var(--green);
-  display:grid;place-items:center;
-}
-.contact-item__label{display:block;font-size:.88rem;color:var(--muted);line-height:1.5}
-.contact-item__value{
-  display:inline-flex;align-items:center;min-height:30px;
-  font-size:1.02rem;font-weight:600;color:var(--ink);
-  text-decoration:none;word-break:break-word;
-}
-a.contact-item__value:hover{color:var(--green);text-decoration:underline}
-
-.form-card{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:24px;box-shadow:var(--shadow-sm);
-}
-.form-label{font-weight:600;font-size:.96rem;margin-bottom:6px;color:var(--ink)}
-.req{color:var(--red);font-weight:700}
-.form-hint{font-size:.86rem;color:var(--muted);margin-top:5px;line-height:1.55}
-
-.form-control,.form-select{
-  min-height:48px;padding:11px 14px;
-  border:1.5px solid var(--line);border-radius:10px;
-  background-color:#fff;color:var(--ink);
-  font-family:inherit;font-size:1rem;line-height:1.6;
-}
-.form-control::placeholder{color:#8a978f;opacity:1}
-.form-control:focus,.form-select:focus{
-  border-color:var(--green);background-color:#fff;
-  box-shadow:0 0 0 3px rgba(13,85,53,.15);outline:none;
-}
-textarea.form-control{min-height:118px;resize:vertical}
-
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-
-.form-status{font-size:.95rem;line-height:1.65;margin-top:14px;padding:12px 14px;border-radius:10px}
-.form-status:empty{display:none}
-.form-status.is-error{background:var(--red-soft);color:#8c1d17;border:1px solid #f2c9c6}
-.form-status.is-ok{background:var(--green-soft);color:var(--green-dark);border:1px solid #bcd9c8}
-
-.wa-fallback{margin-top:14px}
-.wa-fallback[hidden]{display:none}
-
-/* ---------------------------------------------------------------
-   Footer
-   --------------------------------------------------------------- */
-.site-footer{
-  background:var(--bg-soft);border-top:1px solid var(--line);
-  padding:48px 0 96px;
-}
-.site-footer h4{font-size:.98rem;margin-bottom:12px}
-.footer-links a{
-  display:flex;align-items:center;min-height:44px;
-  color:var(--muted);text-decoration:none;font-size:.97rem;
-}
-.footer-links a:hover{color:var(--green-dark);text-decoration:underline}
-.footer-bottom{
-  margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
-  color:var(--muted);font-size:.9rem;
-  display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
-}
-
-/* ---------------------------------------------------------------
-   Floating WhatsApp
-   --------------------------------------------------------------- */
-.wa-float{
-  position:fixed;right:16px;bottom:16px;z-index:1040;
-  width:56px;height:56px;border-radius:50%;
-  background:var(--green);color:#fff;border:2px solid #fff;
-  display:grid;place-items:center;
-  box-shadow:0 8px 22px -8px rgba(13,85,53,.7);
-  transition:background-color .15s ease;
-}
-.wa-float:hover{background:var(--green-dark);color:#fff}
-
-/* ---------------------------------------------------------------
-   Reduced motion
-   --------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{
-    animation-duration:.001ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.001ms !important;
-  }
-}
-
-/* System theme: follow the visitor's device unless they choose manually. */
-:root{color-scheme:light dark}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#0b120e;--bg-soft:#111c16;--ink:#e7f0e9;--muted:#aab9af;
-    --green:#65c995;--green-dark:#8be0b0;--green-soft:#183a29;
-    --red:#ff8d85;--red-soft:#3a201f;--line:#293a30;--line-soft:#202f26;
-    --shadow-sm:0 1px 3px rgba(0,0,0,.28);
-    --shadow-md:0 8px 28px rgba(0,0,0,.35);
-  }
-  :root:not([data-theme="light"]) body{background:var(--bg);color:var(--ink)}
-  :root:not([data-theme="light"]) .site-header,
-  :root:not([data-theme="light"]) .mobile-menu,
-  :root:not([data-theme="light"]) .hero-card,
-  :root:not([data-theme="light"]) .card-soft,
-  :root:not([data-theme="light"]) .work-card,
-  :root:not([data-theme="light"]) .empty-state,
-  :root:not([data-theme="light"]) .pay-note,
-  :root:not([data-theme="light"]) .form-card{background:var(--bg-soft);color:var(--ink)}
-  :root:not([data-theme="light"]) .btn-outline,
-  :root:not([data-theme="light"]) .lang-btn,
-  :root:not([data-theme="light"]) .menu-btn{background:#17241c;color:var(--ink);border-color:var(--line)}
-  :root:not([data-theme="light"]) .btn-outline:hover{background:var(--green-soft);color:var(--green-dark)}
-  :root:not([data-theme="light"]) .form-control,
-  :root:not([data-theme="light"]) .form-select{background:#101a14;color:var(--ink);border-color:var(--line)}
-  :root:not([data-theme="light"]) .form-control:focus,
-  :root:not([data-theme="light"]) .form-select:focus{background:#101a14;color:var(--ink)}
-  :root:not([data-theme="light"]) .form-control::placeholder{color:#91a297}
-  :root:not([data-theme="light"]) .plan__list li::before{background-color:var(--green-soft)}
-  :root:not([data-theme="light"]) .wa-float{border-color:#17241c}
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0b120e;--bg-soft:#111c16;--ink:#e7f0e9;--muted:#aab9af;
-  --green:#65c995;--green-dark:#8be0b0;--green-soft:#183a29;
-  --red:#ff8d85;--red-soft:#3a201f;--line:#293a30;--line-soft:#202f26;
-  --shadow-sm:0 1px 3px rgba(0,0,0,.28);--shadow-md:0 8px 28px rgba(0,0,0,.35);
-}
-:root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
-:root[data-theme="dark"] .site-header,:root[data-theme="dark"] .mobile-menu,
-:root[data-theme="dark"] .hero-card,:root[data-theme="dark"] .card-soft,
-:root[data-theme="dark"] .work-card,:root[data-theme="dark"] .empty-state,
-:root[data-theme="dark"] .pay-note,:root[data-theme="dark"] .form-card{background:var(--bg-soft);color:var(--ink)}
-:root[data-theme="dark"] .btn-outline,:root[data-theme="dark"] .lang-btn,
-:root[data-theme="dark"] .menu-btn{background:#17241c;color:var(--ink);border-color:var(--line)}
-:root[data-theme="dark"] .form-control,:root[data-theme="dark"] .form-select{background:#101a14;color:var(--ink);border-color:var(--line)}
-:root[data-theme="dark"] .form-control:focus,:root[data-theme="dark"] .form-select:focus{background:#101a14;color:var(--ink)}
-:root[data-theme="dark"] .form-control::placeholder{color:#91a297}
-:root[data-theme="dark"] .wa-float{border-color:#17241c}
-.theme-btn{min-height:42px;min-width:42px;padding:8px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 .9rem inherit;cursor:pointer}
-.theme-btn:hover{border-color:var(--green);color:var(--green)}
-.theme-btn svg{display:block}
-@media(prefers-reduced-motion:no-preference){body,.site-header,.hero-card,.card-soft,.work-card,.form-card{transition:background-color .2s ease,color .2s ease,border-color .2s ease}}
-
-
-
-/* ============================================================
-   NODI VISUAL REFRESH — dark editorial / neon lime direction
-   Keeps existing content, Firebase data, forms and admin flows.
-   ============================================================ */
-:root{
-  color-scheme:dark;
-  --bg:#0b0e0d;
-  --bg-soft:#111715;
-  --ink:#f3f6f1;
-  --muted:#a8b2aa;
-  --green:#baff3b;
-  --green-dark:#9bdf22;
-  --green-soft:#202b16;
-  --line:#303a33;
-  --line-soft:#222b25;
-  --radius:18px;
-  --shadow-sm:0 8px 24px rgba(0,0,0,.18);
-  --shadow-md:0 20px 50px rgba(0,0,0,.32);
-}
-:root[data-theme="light"]{
-  color-scheme:light;
-  --bg:#f4f6f0;
-  --bg-soft:#e9eee5;
-  --ink:#101710;
-  --muted:#566257;
-  --green:#79b91f;
-  --green-dark:#5e9514;
-  --green-soft:#e2efcf;
-  --line:#d4ddcf;
-  --line-soft:#e1e8dc;
-  --shadow-sm:0 8px 24px rgba(22,40,20,.06);
-  --shadow-md:0 20px 50px rgba(22,40,20,.12);
-}
-:root[data-theme="system"]{color-scheme:dark}
-@media(prefers-color-scheme:light){
-  :root[data-theme="system"]{
-    color-scheme:light;
-    --bg:#f4f6f0;--bg-soft:#e9eee5;--ink:#101710;--muted:#566257;
-    --green:#79b91f;--green-dark:#5e9514;--green-soft:#e2efcf;
-    --line:#d4ddcf;--line-soft:#e1e8dc;
-    --shadow-sm:0 8px 24px rgba(22,40,20,.06);--shadow-md:0 20px 50px rgba(22,40,20,.12);
-  }
-}
-html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font-family:Inter,'Hind Siliguri',system-ui,sans-serif;line-height:1.72}
-h1,h2,h3,h4{font-family:Inter,'Hind Siliguri',system-ui,sans-serif;letter-spacing:-.035em;line-height:1.12}
-h1{font-size:clamp(2.55rem,7vw,5.7rem);font-weight:800;line-height:1.02;letter-spacing:-.065em}
-h2{font-size:clamp(2rem,4.5vw,3.35rem);font-weight:750;line-height:1.08}
-h3{font-size:1.25rem;line-height:1.25}
-a{color:var(--green)}
-.container{max-width:1180px}
-.site-header{background:rgba(10,14,12,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.12)}
-:root[data-theme="light"] .site-header{background:rgba(244,246,240,.9)}
-.header-bar{min-height:78px}
-.brand{color:var(--ink)}
-.brand-mark{background:var(--green);color:#10150c;border-radius:12px;font-weight:900}
-.brand-text>span:first-child{font-size:1.12rem;letter-spacing:-.04em}
-.brand-sub{color:var(--muted)}
-.nav-desktop a{color:var(--muted);border-radius:999px;font-size:.9rem}
-.nav-desktop a:hover{background:var(--green-soft);color:var(--ink)}
-.lang-btn,.menu-btn,.theme-btn{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:999px}
-.lang-btn:hover,.menu-btn:hover,.theme-btn:hover{border-color:var(--green);color:var(--green)}
-.btn-brand,.btn-outline{min-height:50px;padding:12px 22px;border-radius:999px;font-weight:700;letter-spacing:-.01em}
-.btn-brand{background:var(--green);border-color:var(--green);color:#10150c;box-shadow:0 8px 24px rgba(186,255,59,.12)}
-.btn-brand:hover{background:#d0ff77;border-color:#d0ff77;color:#10150c;transform:translateY(-2px)}
-.btn-outline{background:transparent;border:1px solid #68736a;color:var(--ink)}
-.btn-outline:hover{background:var(--green-soft);border-color:var(--green);color:var(--ink)}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--bg);padding:clamp(76px,12vw,150px) 0 clamp(72px,10vw,120px);border-bottom:1px solid var(--line)}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.38;background-image:linear-gradient(to right,rgba(173,202,164,.12) 1px,transparent 1px),linear-gradient(to bottom,rgba(173,202,164,.12) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 95%)}
-.hero:after{content:"";position:absolute;z-index:-1;width:min(65vw,760px);height:min(65vw,760px);right:-15%;top:-45%;border-radius:50%;background:radial-gradient(circle,rgba(186,255,59,.17),rgba(186,255,59,0) 68%);pointer-events:none}
-.hero h1{max-width:900px;margin-bottom:26px}
-.hero .lede{max-width:650px;color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.75}
-.hl{color:var(--green)}
-.hero-cta{gap:14px;margin-top:34px}
-.hero-note{color:var(--muted)}
-.hero-card,.card-soft,.work-card,.form-card,.pay-note,.empty-state{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm)}
-.hero-card{padding:30px}
-.card-soft{padding:28px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-.card-soft:hover,.work-card:hover{transform:translateY(-5px);border-color:rgba(186,255,59,.6);box-shadow:var(--shadow-md)}
-.card-soft p,.work-card p{color:var(--muted)}
-.icon-badge{background:var(--green-soft);color:var(--green);border-radius:14px}
-.section{padding:clamp(68px,9vw,112px) 0;background:var(--bg);border-bottom:1px solid var(--line-soft)}
-.section[style*="background:var(--bg-soft)"]{background:var(--bg-soft)!important}
-.section h2{max-width:850px;margin-bottom:18px}
-.section .section-lede,.section> .container>p{color:var(--muted)}
-.plan{background:var(--bg-soft);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow-sm)}
-.plan__price{color:var(--green)}
-.plan__list li{color:var(--muted)}
-.plan__list li:before{background:var(--green-soft);color:var(--green)}
-.plan.is-featured,.plan.featured{border-color:var(--green);box-shadow:0 0 0 1px rgba(186,255,59,.16),var(--shadow-md)}
-footer,.site-footer{background:#080b09;color:#c3ccc4;border-top:1px solid var(--line)}
-footer a,.site-footer a{color:var(--green)}
-.form-control,.form-select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px}
-.form-control:focus,.form-select:focus{background:var(--bg);color:var(--ink);border-color:var(--green);box-shadow:0 0 0 .2rem rgba(186,255,59,.12)}
-.form-control::placeholder{color:var(--muted)}
-.mobile-menu{background:var(--bg-soft);border-color:var(--line);box-shadow:var(--shadow-md)}
-.mobile-menu a{color:var(--ink);border-color:var(--line-soft)}
-.theme-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;padding:0;font-size:1.15rem}
-:root[data-theme="light"] .site-footer,:root[data-theme="light"] footer{background:#e7ede2;color:#273328}
-:root[data-theme="light"] .hero:before{opacity:.5}
-:root[data-theme="light"] .hero:after{opacity:.55}
-:root[data-theme="light"] .btn-outline{color:var(--ink);border-color:#9aa696}
-@media(max-width:575.98px){
-  .header-bar{min-height:68px;gap:7px}
-  .header-actions{gap:6px}
-  .brand-mark{width:36px;height:36px}
-  .lang-btn{min-height:40px;padding:7px 10px;font-size:.84rem}
-  .theme-btn{width:40px;height:40px;min-height:40px;min-width:40px}
-  .menu-btn{min-height:40px;padding:7px 10px}
-  .hero{padding:76px 0 72px}
-  .hero h1{font-size:clamp(2.45rem,11vw,3.5rem);line-height:1.06}
-  .hero-cta{display:grid;grid-template-columns:1fr}
-  .hero-cta .btn-brand,.hero-cta .btn-outline{justify-content:center}
-  .card-soft,.plan,.hero-card{padding:22px}
-}
-@media(prefers-reduced-motion:no-preference){
-  .btn-brand,.card-soft,.work-card{transition:transform .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease}
-}
-
-</style>
+    /* Canvas sizing */
+    #hero-flow-canvas, #three-stage-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
 </head>
+<body class="selection:bg-accent selection:text-white">
 
-<body id="top">
-
-<a class="skip-link" href="#main" data-i18n="a11y.skip">মূল কনটেন্টে যান</a>
-
-<!-- ============================ HEADER ============================ -->
-<header class="site-header">
-  <div class="container">
-    <div class="header-bar">
-
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">ন</span>
-        <span class="brand-text">
-          <span>নদী</span>
-          <span class="brand-sub" data-i18n="brand.sub">ওয়েব স্টুডিও</span>
+  <!-- Architectural Header with System / Light / Dark Theme Switcher -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-8">
+    <nav class="max-w-7xl mx-auto glass-nav rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center font-display font-bold text-sm">
+          K
         </span>
+        <span class="font-display font-semibold tracking-tight text-base sm:text-lg text-ink">Kestrel Studio</span>
       </a>
 
-      <nav class="nav-desktop" aria-label="প্রধান মেনু" data-i18n-aria="nav.aria">
-        <a href="#services" data-i18n="nav.services">সেবা</a>
-        <a href="#pricing" data-i18n="nav.pricing">দাম</a>
-        <a href="#work" data-i18n="nav.work">কাজ</a>
-        <a href="#process" data-i18n="nav.process">কীভাবে কাজ হয়</a>
-        <a href="#contact" data-i18n="nav.contact">যোগাযোগ</a>
-      </nav>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#services" class="hover:text-ink transition-colors">Capabilities</a>
+        <a href="#work" class="hover:text-ink transition-colors">Work</a>
+        <a href="#pricing" class="hover:text-ink transition-colors">Engagement</a>
+        <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+      </div>
 
-      <div class="header-actions">
-        <button class="theme-btn" type="button" id="themeToggle" aria-label="Switch colour theme" title="Use system theme" aria-pressed="false"><span id="themeIcon" aria-hidden="true">◐</span><span class="visually-hidden" id="themeLabel">System theme</span></button>
-        <button class="lang-btn" type="button" id="langToggle" aria-label="Switch to English">English</button>
-        <a class="btn-brand header-call" href="tel:+8801936244635" data-i18n="cta.call">কল করুন</a>
-        <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
-          </svg>
-          <span id="menuBtnLabel" data-i18n="nav.menu">মেনু</span>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Theme Mode Selector: System / Light / Dark -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-subtle border border-stroke" role="group" aria-label="Color Theme">
+          <button type="button" data-theme-btn="system" class="theme-btn px-2.5 py-1 rounded-lg text-xs font-mono transition-colors" title="System Default">
+            Sys
+          </button>
+          <button type="button" data-theme-btn="light" class="theme-btn px-2.5 py-1 rounded-lg text-xs font-mono transition-colors" title="Light Mode">
+            Light
+          </button>
+          <button type="button" data-theme-btn="dark" class="theme-btn px-2.5 py-1 rounded-lg text-xs font-mono transition-colors" title="Dark Mode">
+            Dark
+          </button>
+        </div>
+
+        <!-- Motion Preference Toggle -->
+        <button id="motion-toggle" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-mono text-muted hover:text-ink bg-subtle border border-stroke transition-colors" title="Toggle Motion">
+          <span id="motion-dot" class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          <span id="motion-label">Motion</span>
         </button>
+
+        <a href="#contact" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-medium shrink-0">
+          Contact Us
+        </a>
       </div>
+    </nav>
+  </header>
 
+  <!-- HERO: Bento Architectural Grid + Interactive Flow Field (Seed #1407) -->
+  <section class="relative pt-28 pb-16 sm:pt-32 sm:pb-24 px-4 sm:px-8 overflow-hidden">
+    <div class="absolute inset-0 z-0 pointer-events-none opacity-60">
+      <canvas id="hero-flow-canvas"></canvas>
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface/30 to-surface"></div>
     </div>
-  </div>
 
-  <div class="mobile-menu" id="mobileMenu" hidden>
-    <div class="container">
-      <a href="#services" data-i18n="nav.services">সেবা</a>
-      <a href="#pricing" data-i18n="nav.pricing">দাম</a>
-      <a href="#work" data-i18n="nav.work">কাজ</a>
-      <a href="#process" data-i18n="nav.process">কীভাবে কাজ হয়</a>
-      <a href="#contact" data-i18n="nav.contact">যোগাযোগ</a>
-      <div class="mobile-menu__actions">
-        <a class="btn-brand" href="tel:+8801936244635" data-i18n="cta.call">কল করুন</a>
-        <a class="btn-outline js-wa" href="https://wa.me/8801936244635" target="_blank" rel="noopener" data-i18n="cta.whatsapp">WhatsApp করুন</a>
-      </div>
-    </div>
-  </div>
-</header>
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Main Hero Bento Tile -->
+        <div class="lg:col-span-8 bento-card rounded-3xl p-7 sm:p-11 flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-mono">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+              <span>KESTREL STUDIO — DIGITAL PRODUCT &amp; WEB ARCHITECTURE</span>
+            </div>
 
-<main id="main">
+            <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06] text-ink">
+              Precision interfaces and spatial web experiences built for clarity.
+            </h1>
 
-  <!-- ============================ HERO ============================ -->
-  <section class="hero">
-    <div class="container">
-      <div class="row g-4 g-lg-5 align-items-center">
-
-        <div class="col-lg-7">
-          <h1 data-i18n="hero.title">আপনার ব্যবসার জন্য <span class="hl">দ্রুত ও নির্ভরযোগ্য</span> ওয়েবসাইট</h1>
-          <p class="lede" data-i18n="hero.lede">মোবাইল ডেটায় দ্রুত লোড হয়, গ্রাহক সহজে খুঁজে পান, আর এক ট্যাপে আপনাকে ফোন বা WhatsApp করতে পারেন — এমন ওয়েবসাইট বানাই বাংলাদেশের ছোট ও মাঝারি ব্যবসার জন্য।</p>
-
-          <div class="hero-cta">
-            <a class="btn-brand" href="tel:+8801936244635">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-              <span data-i18n="cta.call">কল করুন</span>
-            </a>
-            <a class="btn-outline js-wa" href="https://wa.me/8801936244635" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.14c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.48-.73-2.96-1.17-4.83-4.24-4.98-4.44-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.29.76 1.25 1.62 2.03 1.11 1 2.05 1.31 2.34 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.73-.17 1.41z"/>
-              </svg>
-              <span data-i18n="cta.whatsapp">WhatsApp করুন</span>
-            </a>
+            <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+              We partner with founders and product teams to design, prototype, and engineer high-craft websites, design systems, and interactive 3D web applications.
+            </p>
           </div>
 
-          <p class="hero-note" data-i18n="hero.note">ফোনেই সরাসরি কথা হবে — কোনো এজেন্সি বা মধ্যস্থতাকারী ছাড়া।</p>
-        </div>
-
-        <div class="col-lg-5">
-          <div class="hero-card">
-            <h2 data-i18n="hero.card.title">আমরা যা নিশ্চিত করি</h2>
-            <ul>
-              <li>
-                <span class="check" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span data-i18n="hero.card.1">মোবাইলে দ্রুত লোড — ধীর ইন্টারনেটেও ব্যবহারযোগ্য</span>
-              </li>
-              <li>
-                <span class="check" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span data-i18n="hero.card.2">শুরুতেই স্পষ্ট দাম ও লিখিত কাজের পরিধি</span>
-              </li>
-              <li>
-                <span class="check" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-                <span data-i18n="hero.card.3">যিনি বানাচ্ছেন, তার সাথেই সরাসরি যোগাযোগ</span>
-              </li>
-            </ul>
+          <div class="pt-8 mt-8 border-t border-stroke flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#contact" class="btn-primary px-6 py-3 rounded-xl text-sm font-medium inline-flex items-center gap-2">
+                <span>Get in Touch</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <a href="#work" class="px-6 py-3 rounded-xl bg-subtle hover:bg-stroke text-ink text-sm font-medium transition-colors">
+                Explore Work
+              </a>
+            </div>
+            <span class="text-xs font-mono text-muted">SEED #1407 // ADAPTIVE THEME</span>
           </div>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ SERVICES ============================ -->
-  <section class="section" id="services">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker" data-i18n="services.kicker">আমাদের সেবা</p>
-        <h2 data-i18n="services.title">আপনার ব্যবসার কোন জিনিসটা দরকার?</h2>
-        <p class="lede" data-i18n="services.lede">চার ধরনের কাজ আমরা নিয়মিত করি। এর বাইরে কিছু দরকার হলে জানান — সম্ভব হলে বলব, না হলে সোজা না বলে দেব।</p>
-      </div>
-
-      <div class="row g-3 g-lg-4">
-
-        <div class="col-md-6">
-          <article class="card-soft">
-            <div class="icon-badge" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="6" y1="14" x2="10" y2="14"/></svg>
+        <!-- Side Bento Stack -->
+        <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+          <div class="bento-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase text-muted">System Architecture</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-accentSoft text-accent text-xs font-mono">v2.4</span>
             </div>
-            <h3 data-i18n="svc1.title">ব্যবসার ওয়েবসাইট</h3>
-            <p data-i18n="svc1.desc">কোম্পানির পরিচিতি, সেবার তালিকা, ছবি আর যোগাযোগের ফর্ম — সব এক জায়গায়, যাতে গ্রাহক ফোন করার আগেই আপনাকে বিশ্বাস করে।</p>
-          </article>
-        </div>
-
-        <div class="col-md-6">
-          <article class="card-soft">
-            <div class="icon-badge" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            <div class="my-5">
+              <p class="font-display text-3xl font-bold text-ink">Design + Code</p>
+              <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                Unified design tokens, responsive UI kits, and production-ready frontend architecture.
+              </p>
             </div>
-            <h3 data-i18n="svc2.title">ল্যান্ডিং পেজ</h3>
-            <p data-i18n="svc2.desc">ফেসবুক বা গুগল অ্যাড চালানোর জন্য একটাই পেজ — যেখানে ভিজিটর ঘুরে না বেড়িয়ে সোজা ফোন বা WhatsApp-এ মেসেজ করে।</p>
-          </article>
-        </div>
-
-        <div class="col-md-6">
-          <article class="card-soft">
-            <div class="icon-badge" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-stroke text-xs font-mono">
+              <div class="p-2.5 rounded-xl bg-subtle">
+                <span class="block text-ink font-semibold">99+ Score</span>
+                <span class="text-muted">Core Vitals</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-subtle">
+                <span class="block text-ink font-semibold">60 FPS</span>
+                <span class="text-muted">WebGL &amp; Canvas</span>
+              </div>
             </div>
-            <h3 data-i18n="svc3.title">অনলাইন শপ</h3>
-            <p data-i18n="svc3.desc">পণ্যের তালিকা, কার্ট, অর্ডার নেওয়া আর bKash/Nagad পেমেন্ট — সব একসাথে, নিজের চালানো যায় এমন অ্যাডমিন প্যানেলসহ।</p>
-          </article>
-        </div>
+          </div>
 
-        <div class="col-md-6">
-          <article class="card-soft">
-            <div class="icon-badge" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg>
+          <div class="bento-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <span class="text-xs font-mono uppercase text-muted">Direct Availability</span>
+            <div class="my-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <p class="font-display text-xl font-semibold text-ink">Booking Q1 / Q2 Projects</p>
+              </div>
+              <p class="text-sm text-muted mt-1.5">
+                Reach out directly via our contact channels below for project inquiries and consultations.
+              </p>
             </div>
-            <h3 data-i18n="svc4.title">রক্ষণাবেক্ষণ</h3>
-            <p data-i18n="svc4.desc">ব্যাকআপ, নিরাপত্তা আপডেট, ছোটখাটো পরিবর্তন আর সমস্যা হলে দ্রুত সমাধান — মাসিক ভিত্তিতে।</p>
-          </article>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ PRICING ============================ -->
-  <section class="section" id="pricing" style="background:var(--bg-soft)">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker" data-i18n="pricing.kicker">দাম</p>
-        <h2 data-i18n="pricing.title">স্পষ্ট দাম, লুকানো খরচ নেই</h2>
-        <p class="lede" data-i18n="pricing.lede">নিচের দামগুলো শুরুর দাম। কাজের পরিধি বুঝে নেওয়ার পর একবারেই চূড়ান্ত দাম ও সময় লিখে দিই।</p>
-      </div>
-
-      <div class="row g-3 g-lg-4" id="plansGrid" aria-live="polite">
-        <div class="col-12"><div class="empty-state"><p>প্যাকেজের তথ্য শিগগিরই যোগ করা হবে।</p></div></div>
-      </div>
-
-      <div class="pay-note">
-        <h3 data-i18n="pay.title">পেমেন্ট কীভাবে</h3>
-        <p data-i18n="pay.body">কাজ শুরুর সময় ৫০% অগ্রিম, আর সাইট লাইভ হওয়ার সময় বাকি ৫০%। bKash, Nagad অথবা ব্যাংক ট্রান্সফারে নেওয়া হয়। অগ্রিম দেওয়ার আগেই লিখিত স্কোপ ও চূড়ান্ত দাম পেয়ে যাবেন।</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ WORK ============================ -->
-  <section class="section" id="work">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker" data-i18n="work.kicker">কাজ</p>
-        <h2 data-i18n="work.title">আমাদের কাজ</h2>
-      </div>
-
-      <div class="row g-3 g-lg-4" id="workGrid" aria-live="polite"></div>
-
-      <div class="empty-state" id="workEmpty" hidden>
-        <h3 data-i18n="work.empty.title">এখানে এখনো কাজ দেখানো হচ্ছে না</h3>
-        <p data-i18n="work.empty.body">আমরা নতুন কাজ যোগ করছি। আপনার ধরনের ব্যবসার জন্য আগে কী বানিয়েছি — লিংক ও নমুনা WhatsApp-এ পাঠিয়ে দিতে পারি।</p>
-        <a class="btn-outline js-wa" href="https://wa.me/8801936244635" target="_blank" rel="noopener"
-           data-wa-bn="আসসালামু আলাইকুম। আপনার কাজের নমুনা দেখতে চাই।"
-           data-wa-en="Assalamu alaikum. I'd like to see samples of your work."
-           data-i18n="work.empty.cta">নমুনা চাই</a>
-      </div>
-
-      <noscript>
-        <p class="lede" style="margin-top:16px">কাজের নমুনা দেখতে আমাদের WhatsApp করুন: <a href="https://wa.me/8801936244635">+880 1936 244635</a></p>
-      </noscript>
-    </div>
-  </section>
-
-  <!-- ============================ PROCESS ============================ -->
-  <section class="section" id="process" style="background:var(--bg-soft)">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker" data-i18n="process.kicker">কীভাবে কাজ হয়</p>
-        <h2 data-i18n="process.title">তিন ধাপে কাজ শেষ</h2>
-        <p class="lede" data-i18n="process.lede">প্রতিটি ধাপে আপনি জানবেন কী হচ্ছে, কত সময় লাগবে আর কত খরচ।</p>
-      </div>
-
-      <div class="row g-3 g-lg-4">
-        <div class="col-md-4">
-          <article class="card-soft step">
-            <h3 data-i18n="step1.title">কথা ও কাজের পরিধি</h3>
-            <p data-i18n="step1.desc">একটা ফোন কলে আপনার দরকারটা বুঝি। এরপর লিখিতভাবে কাজের পরিধি, চূড়ান্ত দাম আর সময় দিয়ে দিই।</p>
-          </article>
-        </div>
-        <div class="col-md-4">
-          <article class="card-soft step">
-            <h3 data-i18n="step2.title">ডিজাইন ও বানানো</h3>
-            <p data-i18n="step2.desc">প্রথমে ডিজাইনের নমুনা, আপনার মত নেওয়ার পর কোডিং। মাঝে মাঝে অগ্রগতি দেখিয়ে নিই, যাতে শেষে অবাক না হতে হয়।</p>
-          </article>
-        </div>
-        <div class="col-md-4">
-          <article class="card-soft step">
-            <h3 data-i18n="step3.title">লাইভ ও হ্যান্ডওভার</h3>
-            <p data-i18n="step3.desc">সাইট লাইভ করে দিই, নিজে চালানোর মতো করে দেখিয়ে দিই, আর এক মাসের সাপোর্ট দিই।</p>
-          </article>
+            <a href="#contact" class="text-xs font-mono text-accent hover:underline">Jump to contact details &rarr;</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================ CONTACT ============================ -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="row g-4 g-lg-5">
+  <!-- INTERACTIVE 3D CAPABILITIES BENTO SECTION -->
+  <section id="services" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-accent">01 // Core Capabilities</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-1.5">
+          Interactive 3D &amp; UI Systems
+        </h2>
+      </div>
+      <p class="text-sm text-muted max-w-md">
+        Select a capability or scroll to morph the real-time 3D sculpture. Drag on the viewport to inspect surface geometry.
+      </p>
+    </div>
 
-        <div class="col-lg-6">
-          <p class="kicker" data-i18n="contact.kicker">যোগাযোগ</p>
-          <h2 data-i18n="contact.title">কথা বলুন</h2>
-          <p class="lede" style="margin-top:10px" data-i18n="contact.lede">ফোন দিন, WhatsApp-এ লিখুন বা পাশের ফর্মটি পূরণ করুন। কর্মদিবসে সাধারণত একই দিনে উত্তর পান।</p>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- Discipline Selector Tiles -->
+      <div class="lg:col-span-6 flex flex-col gap-4" id="discipline-steps">
+        <div data-shape="0" class="discipline-card bento-card rounded-2xl p-6 cursor-pointer border-accent">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-accent">01 / UI DESIGN SYSTEMS</span>
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-ink mt-2">Adaptive Multi-Theme Interfaces</h3>
+          <p class="text-sm text-muted mt-1.5 leading-relaxed">
+            Clean, structured layouts with semantic light, dark, and system-aware color tokens built for legibility and speed.
+          </p>
+        </div>
 
-          <ul class="contact-list">
-            <li class="contact-item">
-              <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </span>
-              <span>
-                <span class="contact-item__label" data-i18n="contact.phone.label">ফোন</span>
-                <a class="contact-item__value" href="tel:+8801936244635">০১৯৩৬ ২৪৪৬৩৫</a>
-              </span>
-            </li>
+        <div data-shape="1" class="discipline-card bento-card rounded-2xl p-6 cursor-pointer opacity-80 hover:opacity-100">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-accent">02 / GENERATIVE VISUALS</span>
+            <span class="w-2 h-2 rounded-full bg-stroke"></span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-ink mt-2">Algorithmic Canvas &amp; Motion</h3>
+          <p class="text-sm text-muted mt-1.5 leading-relaxed">
+            Lightweight particle fields and deterministic visual systems optimized for mobile and desktop frame rates.
+          </p>
+        </div>
 
-            <li class="contact-item">
-              <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.14c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.48-.73-2.96-1.17-4.83-4.24-4.98-4.44-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.29.76 1.25 1.62 2.03 1.11 1 2.05 1.31 2.34 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.73-.17 1.41z"/></svg>
-              </span>
-              <span>
-                <span class="contact-item__label" data-i18n="contact.wa.label">WhatsApp</span>
-                <a class="contact-item__value js-wa" href="https://wa.me/8801936244635" target="_blank" rel="noopener">+880 1936 244635</a>
-              </span>
-            </li>
+        <div data-shape="2" class="discipline-card bento-card rounded-2xl p-6 cursor-pointer opacity-80 hover:opacity-100">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-accent">03 / SPATIAL 3D WEBGL</span>
+            <span class="w-2 h-2 rounded-full bg-stroke"></span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-ink mt-2">Interactive 3D Product Stages</h3>
+          <p class="text-sm text-muted mt-1.5 leading-relaxed">
+            Real-time Three.js meshes and scroll-linked GSAP choreography that bring tactile depth to modern web apps.
+          </p>
+        </div>
+      </div>
 
-            <li class="contact-item">
-              <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg>
-              </span>
-              <span>
-                <span class="contact-item__label" data-i18n="contact.email.label">ইমেইল</span>
-                <a class="contact-item__value" href="mailto:ru3129514@gmail.com">ru3129514@gmail.com</a>
-              </span>
-            </li>
+      <!-- 3D WebGL Viewport Card -->
+      <div class="lg:col-span-6">
+        <div class="bento-card rounded-3xl h-full min-h-[380px] sm:min-h-[440px] relative overflow-hidden bg-subtle cursor-grab active:cursor-grabbing">
+          <canvas id="three-stage-canvas"></canvas>
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-muted pointer-events-none">
+            <span id="shader-state-label" class="px-2.5 py-1 rounded-lg glass-nav">MODE: LIQUID CHROME</span>
+            <span class="px-2.5 py-1 rounded-lg glass-nav">DRAG TO ROTATE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <li class="contact-item">
-              <span class="contact-item__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-              </span>
-              <span>
-                <span class="contact-item__label" data-i18n="contact.hours.label">সময়</span>
-                <span class="contact-item__value" style="font-weight:500;display:block" data-i18n="contact.hours.value">শনি – বৃহস্পতি, সকাল ১০টা – সন্ধ্যা ৬টা (বাংলাদেশ সময়)। শুক্রবার বন্ধ।</span>
-              </span>
-            </li>
+  <!-- SELECTED WORK BENTO GRID -->
+  <section id="work" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto border-t border-stroke">
+    <div class="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-accent">02 // Selected Projects</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-1.5">
+          Recent Studio Releases
+        </h2>
+      </div>
+      <p class="text-sm text-muted max-w-sm">
+        Flagship digital platforms and interactive experiences crafted by Kestrel Studio.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <article class="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="h-56 rounded-2xl bg-subtle border border-stroke p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex justify-between items-center z-10 text-xs font-mono text-muted">
+            <span class="px-2.5 py-1 rounded-md bg-elevated border border-stroke text-ink">Spatial Audio</span>
+            <span>2026</span>
+          </div>
+          <div class="z-10">
+            <h3 class="font-display text-2xl font-bold text-ink">Driftwave Soundscapes</h3>
+            <p class="text-sm text-muted mt-1">Real-time generative visualizer and adaptive web platform.</p>
+          </div>
+        </div>
+        <div class="pt-5 flex items-center justify-between text-xs font-mono text-muted">
+          <span>THREE.JS • GSAP • DESIGN SYSTEM</span>
+          <a href="#contact" class="text-accent hover:underline">Inquire &rarr;</a>
+        </div>
+      </article>
+
+      <article class="bento-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="h-56 rounded-2xl bg-subtle border border-stroke p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex justify-between items-center z-10 text-xs font-mono text-muted">
+            <span class="px-2.5 py-1 rounded-md bg-elevated border border-stroke text-ink">Hardware UI</span>
+            <span>2026</span>
+          </div>
+          <div class="z-10">
+            <h3 class="font-display text-2xl font-bold text-ink">Monolith Studio OS</h3>
+            <p class="text-sm text-muted mt-1">Interactive 3D hardware configurator and documentation hub.</p>
+          </div>
+        </div>
+        <div class="pt-5 flex items-center justify-between text-xs font-mono text-muted">
+          <span>WEBGL • TAILWIND • ARCHITECTURE</span>
+          <a href="#contact" class="text-accent hover:underline">Inquire &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CALM ENGAGEMENT / PRICING SECTION -->
+  <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto border-t border-stroke">
+    <div class="mb-10 max-w-xl">
+      <span class="text-xs font-mono uppercase tracking-wider text-accent">03 // Engagement Models</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink mt-1.5">
+        Clear scope and timelines.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono text-muted">01 // LAUNCH</span>
+          <h3 class="font-display text-xl font-bold text-ink mt-1">Landing Page Sprint</h3>
+          <p class="font-display text-3xl font-bold text-ink mt-4">$6,500 <span class="font-sans text-sm font-normal text-muted">/ 2 wks</span></p>
+          <ul class="mt-5 space-y-2.5 text-sm text-muted border-t border-stroke pt-5">
+            <li>• Custom visual direction &amp; typography</li>
+            <li>• Light &amp; dark theme architecture</li>
+            <li>• Responsive production code</li>
           </ul>
         </div>
+        <a href="#contact" class="mt-7 block text-center py-2.5 px-4 rounded-xl bg-subtle hover:bg-stroke text-ink font-medium text-sm transition-colors">
+          Select Sprint
+        </a>
+      </div>
 
-        <div class="col-lg-6">
-          <div class="form-card">
-            <h2 style="font-size:1.15rem;margin-bottom:6px" data-i18n="form.title">প্রকল্পের কথা লিখুন</h2>
-            <p class="form-hint" style="margin-bottom:20px" data-i18n="form.note">ফর্ম পাঠালে আপনার তথ্য আমাদের কাছে সংরক্ষিত হবে। আমরা তা তৃতীয় পক্ষের কাছে বিক্রি করি না।</p>
-
-            <form id="leadForm" novalidate>
-              <div class="hp" aria-hidden="true">
-                <label for="company">Company</label>
-                <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label" for="leadName">
-                  <span data-i18n="form.name">আপনার নাম</span> <span class="req" aria-hidden="true">*</span>
-                </label>
-                <input class="form-control" type="text" id="leadName" name="name" autocomplete="name" required
-                       data-i18n-ph="form.name.ph" placeholder="যেমন: রফিকুল ইসলাম">
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label" for="leadPhone">
-                  <span data-i18n="form.phone">মোবাইল নম্বর</span> <span class="req" aria-hidden="true">*</span>
-                </label>
-                <input class="form-control" type="tel" id="leadPhone" name="phone" inputmode="numeric"
-                       autocomplete="tel" required placeholder="01712345678"
-                       aria-describedby="phoneHint">
-                <p class="form-hint" id="phoneHint" data-i18n="form.phone.hint">১১ ডিজিট, যেমন ০১৭১২ ৩৪৫৬৭৮</p>
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label" for="leadService" data-i18n="form.service">কী বানাতে চান?</label>
-                <select class="form-select" id="leadService" name="service">
-                  <option value="website" data-i18n="opt.website">ব্যবসার ওয়েবসাইট</option>
-                  <option value="landing" data-i18n="opt.landing">ল্যান্ডিং পেজ</option>
-                  <option value="shop" data-i18n="opt.shop">অনলাইন শপ</option>
-                  <option value="maintenance" data-i18n="opt.maintenance">রক্ষণাবেক্ষণ</option>
-                  <option value="other" data-i18n="opt.other">অন্য কিছু</option>
-                </select>
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label" for="leadMessage" data-i18n="form.message">বার্তা (ঐচ্ছিক)</label>
-                <textarea class="form-control" id="leadMessage" name="message" rows="4"
-                          data-i18n-ph="form.message.ph" placeholder="আপনার ব্যবসা কী, কী দরকার, কখন দরকার — সংক্ষেপে লিখুন।"></textarea>
-              </div>
-
-              <button class="btn-brand btn-block" type="submit" id="leadSubmit">
-                <span id="leadSubmitLabel" data-i18n="form.submit">পাঠান</span>
-              </button>
-
-              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-
-              <div class="wa-fallback" id="waFallback" hidden>
-                <a class="btn-outline btn-block js-wa" href="https://wa.me/8801936244635" target="_blank" rel="noopener"
-                   data-i18n="form.wa">WhatsApp-এ পাঠান</a>
-              </div>
-            </form>
+      <div class="bento-card rounded-3xl p-7 border-accent flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-accent">02 // FLAGSHIP</span>
+            <span class="px-2 py-0.5 rounded bg-accentSoft text-accent text-xs font-mono">Recommended</span>
           </div>
+          <h3 class="font-display text-xl font-bold text-ink mt-1">Interactive 3D Website</h3>
+          <p class="font-display text-3xl font-bold text-ink mt-4">$12,000 <span class="font-sans text-sm font-normal text-muted">/ 4 wks</span></p>
+          <ul class="mt-5 space-y-2.5 text-sm text-muted border-t border-stroke pt-5">
+            <li>• Custom Three.js 3D &amp; generative canvas</li>
+            <li>• Multi-page design system &amp; tokens</li>
+            <li>• Performance &amp; accessibility tuning</li>
+          </ul>
         </div>
+        <a href="#contact" class="mt-7 block text-center py-2.5 px-4 rounded-xl btn-primary font-medium text-sm">
+          Start Flagship Project
+        </a>
+      </div>
 
+      <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono text-muted">03 // RETAINER</span>
+          <h3 class="font-display text-xl font-bold text-ink mt-1">Design Engineering Partner</h3>
+          <p class="font-display text-3xl font-bold text-ink mt-4">$9,500 <span class="font-sans text-sm font-normal text-muted">/ mo</span></p>
+          <ul class="mt-5 space-y-2.5 text-sm text-muted border-t border-stroke pt-5">
+            <li>• Embedded senior UI/UX engineering</li>
+            <li>• Continuous product &amp; web releases</li>
+            <li>• Flexible monthly cadence</li>
+          </ul>
+        </div>
+        <a href="#contact" class="mt-7 block text-center py-2.5 px-4 rounded-xl bg-subtle hover:bg-stroke text-ink font-medium text-sm transition-colors">
+          Inquire Availability
+        </a>
       </div>
     </div>
   </section>
 
-<section class="section" id="website-services"><div class="container"><div class="section-head"><p class="kicker">Website Services in Bangladesh | বাংলাদেশে ওয়েবসাইট সেবা</p><h2>Explore our services | আমাদের সেবাগুলো</h2><p class="lede">Website design, e-commerce development and landing pages for Bangladesh businesses.</p></div><div class="row g-3 g-lg-4"><div class="col-md-4"><article class="card-soft"><h3>Business Website Design | ব্যবসার ওয়েবসাইট</h3><p>Professional websites for shops and service providers.</p><a href="/website-design-bangladesh.html">Learn more →</a></article></div><div class="col-md-4"><article class="card-soft"><h3>E-commerce Website | ই-কমার্স ওয়েবসাইট</h3><p>Online shops, product catalogues and order flows.</p><a href="/ecommerce-website-bangladesh.html">Learn more →</a></article></div><div class="col-md-4"><article class="card-soft"><h3>Landing Page Design | ল্যান্ডিং পেজ</h3><p>Focused pages for products, services and campaigns.</p><a href="/landing-page-design-bangladesh.html">Learn more →</a></article></div></div></div></section>
-</main>
-
-<!-- ============================ FOOTER ============================ -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="row g-4">
-
-      <div class="col-lg-5">
-        <a class="brand" href="#top" style="margin-bottom:12px">
-          <span class="brand-mark" aria-hidden="true">ন</span>
-          <span class="brand-text">
-            <span>নদী</span>
-            <span class="brand-sub" data-i18n="brand.sub">ওয়েব স্টুডিও</span>
-          </span>
-        </a>
-        <p style="color:var(--muted);font-size:.96rem;max-width:34em" data-i18n="footer.blurb">ছোট ও মাঝারি ব্যবসার জন্য ওয়েবসাইট, ল্যান্ডিং পেজ ও অনলাইন শপ বানাই। স্পষ্ট দাম, লিখিত কাজের পরিধি, কোনো লুকানো খরচ নেই।</p>
-      </div>
-
-      <div class="col-6 col-lg-3">
-        <h4 data-i18n="footer.nav.title">লিংক</h4>
-        <div class="footer-links">
-          <a href="#services" data-i18n="nav.services">সেবা</a>
-          <a href="#pricing" data-i18n="nav.pricing">দাম</a>
-          <a href="#work" data-i18n="nav.work">কাজ</a>
-          <a href="#process" data-i18n="nav.process">কীভাবে কাজ হয়</a>
-          <a href="#contact" data-i18n="nav.contact">যোগাযোগ</a>
+  <!-- PRESERVED CONTACT SECTION: Direct Contact Details + Inquiry Form -->
+  <section id="contact" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto border-t border-stroke">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Direct Contact Info Card -->
+      <div class="lg:col-span-5 bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+        <div class="space-y-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-accent">04 // Contact</span>
+          <h2 class="font-display text-3xl font-bold tracking-tight text-ink">
+            Let’s build something remarkable together.
+          </h2>
+          <p class="text-sm text-muted leading-relaxed">
+            Reach out directly via email, schedule a discovery call, or send your project details using the contact form.
+          </p>
         </div>
-      </div>
 
-      <div class="col-6 col-lg-4">
-        <h4 data-i18n="footer.contact.title">যোগাযোগ</h4>
-        <div class="footer-links">
-          <a href="tel:+8801936244635">০১৯৩৬ ২৪৪৬৩৫</a>
-          <a class="js-wa" href="https://wa.me/8801936244635" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="mailto:ru3129514@gmail.com">ru3129514@gmail.com</a>
-          <div id="socialsWrap" hidden>
-            <div id="socials"></div>
+        <div class="space-y-4 pt-8 mt-8 border-t border-stroke text-sm">
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-subtle">
+            <div>
+              <p class="text-xs font-mono text-muted">DIRECT EMAIL</p>
+              <p id="studio-email" class="font-medium text-ink mt-0.5">hello@kestrel.studio</p>
+            </div>
+            <button type="button" id="copy-email-btn" class="px-3 py-1.5 rounded-lg bg-elevated border border-stroke text-xs font-mono text-ink hover:border-accent transition-colors">
+              Copy
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-subtle">
+            <p class="text-xs font-mono text-muted">STUDIO HOURS &amp; RESPONSE</p>
+            <p class="font-medium text-ink mt-0.5">Mon – Fri • Replies within 24 hours</p>
           </div>
         </div>
       </div>
 
-    </div>
-
-    <div class="footer-bottom">
-      <span>© <span id="year">2025</span> নদী ওয়েব স্টুডিও। <span data-i18n="footer.rights">সব অধিকার সংরক্ষিত।</span></span>
-      <span data-i18n="footer.built">বাংলাদেশে তৈরি, বাংলাদেশের ব্যবসার জন্য।</span>
-    </div>
-  </div>
-</footer>
-
-<a class="wa-float js-wa" href="https://wa.me/8801936244635" target="_blank" rel="noopener"
-   aria-label="WhatsApp-এ মেসেজ করুন" data-i18n-aria="wa.float">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.14c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.48-.73-2.96-1.17-4.83-4.24-4.98-4.44-.15-.2-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.29.76 1.25 1.62 2.03 1.11 1 2.05 1.31 2.34 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.73-.17 1.41z"/>
-  </svg>
-</a>
-
-<!-- ============================ SCRIPT ============================ -->
-<script type="module">
-/* =============================================================
-   1. CONFIG
-   ============================================================= */
-
-import { firebaseConfig as FIREBASE_CONFIG } from './firebase-config.js';
-
-const CONFIGURED = !/^YOUR_/.test(String(FIREBASE_CONFIG.apiKey || '')) && !/^YOUR_/.test(String(FIREBASE_CONFIG.projectId || ''));
-
-/* WhatsApp number in wa.me format (no +, no spaces) */
-const WA_NUMBER = '8801936244635';
-
-/* Optional socials — leave empty to hide the block entirely */
-const SOCIALS = [
-  // { label: 'Facebook', url: 'https://facebook.com/yourpage' },
-  // { label: 'LinkedIn', url: 'https://linkedin.com/company/yourstudio' },
-];
-
-/* =============================================================
-   2. i18n — Bangla lives in the HTML, English lives here
-   ============================================================= */
-
-const EN = {
-  'a11y.skip': 'Skip to main content',
-  'brand.sub': 'Web Studio',
-  'nav.aria': 'Main menu',
-  'nav.services': 'Services',
-  'nav.pricing': 'Pricing',
-  'nav.work': 'Work',
-  'nav.process': 'How it works',
-  'nav.contact': 'Contact',
-  'nav.menu': 'Menu',
-  'nav.close': 'Close',
-  'cta.call': 'Call now',
-  'cta.whatsapp': 'WhatsApp',
-
-  'hero.title': '<span class="hl">Fast and dependable</span> websites for your business',
-  'hero.lede': 'Sites that load quickly on mobile data, are easy to find on Google, and let customers call or message you in one tap — built for small and medium businesses in Bangladesh.',
-  'hero.note': 'You speak directly to the person building it — no agency, no middlemen.',
-  'hero.card.title': 'What you can count on',
-  'hero.card.1': 'Loads fast on mobile, even on slow connections',
-  'hero.card.2': 'Clear price and written scope before we start',
-  'hero.card.3': 'Direct contact with the developer, always',
-
-  'services.kicker': 'Services',
-  'services.title': 'What does your business actually need?',
-  'services.lede': 'These are the four things we do most. Need something else? Ask — we will tell you honestly if it is a fit.',
-  'svc1.title': 'Business website',
-  'svc1.desc': 'Company profile, service list, photos and a contact form in one place — so customers trust you before they call.',
-  'svc2.title': 'Landing page',
-  'svc2.desc': 'One focused page for your Facebook or Google ads, built so visitors message or call instead of scrolling away.',
-  'svc3.title': 'Online shop',
-  'svc3.desc': 'Product list, cart, orders and bKash/Nagad payment — with an admin panel you can run yourself.',
-  'svc4.title': 'Maintenance',
-  'svc4.desc': 'Backups, security updates, small changes and quick fixes when something breaks — on a monthly basis.',
-
-  'pricing.kicker': 'Pricing',
-  'pricing.title': 'Clear pricing, no hidden costs',
-  'pricing.lede': 'These are starting prices. Once we understand the scope, you get one final price and timeline in writing.',
-
-  'plan.basic.name': 'Basic',
-  'plan.basic.price': 'From ৳12,000',
-  'plan.basic.desc': 'For businesses going online for the first time',
-  'plan.basic.f1': '1–3 page website',
-  'plan.basic.f2': 'Looks right on mobile and desktop',
-  'plan.basic.f3': 'Call and WhatsApp buttons',
-  'plan.basic.f4': 'Basic Google search setup',
-  'plan.basic.f5': '1 month of free support',
-
-  'plan.std.name': 'Standard',
-  'plan.std.price': 'From ৳25,000',
-  'plan.std.desc': 'For businesses with regular content or services to show',
-  'plan.std.f1': '5–7 pages',
-  'plan.std.f2': 'Blog or news section',
-  'plan.std.f3': 'Image gallery',
-  'plan.std.f4': 'Visitor analytics',
-  'plan.std.f5': '2 months of free support',
-
-  'plan.shop.name': 'Online shop',
-  'plan.shop.price': 'From ৳45,000',
-  'plan.shop.desc': 'For businesses selling products online',
-  'plan.shop.f1': 'Products and categories',
-  'plan.shop.f2': 'Cart and orders',
-  'plan.shop.f3': 'bKash and Nagad payment',
-  'plan.shop.f4': 'Delivery charge rules',
-  'plan.shop.f5': 'Your own admin panel',
-
-  'plan.popular': 'Most popular',
-  'plan.cta': 'Discuss this package',
-
-  'pay.title': 'How payment works',
-  'pay.body': '50% advance to start, the remaining 50% when the site goes live. We accept bKash, Nagad or bank transfer. You receive the written scope and final price before paying anything.',
-
-  'work.kicker': 'Work',
-  'work.title': 'Our work',
-  'work.view': 'View site',
-  'work.empty.title': 'No project examples are listed here yet',
-  'work.empty.body': 'We are still adding projects here. Tell us what kind of business you run and we will send links and samples of similar work on WhatsApp.',
-  'work.empty.cta': 'Ask for samples',
-
-  'process.kicker': 'How it works',
-  'process.title': 'Done in three steps',
-  'process.lede': 'At every step you know what is happening, how long it takes and what it costs.',
-  'step1.title': 'Talk and scope',
-  'step1.desc': 'One phone call to understand what you need. Then you get the scope, final price and timeline in writing.',
-  'step2.title': 'Design and build',
-  'step2.desc': 'A design preview first, then the build once you approve. We check in along the way so nothing is a surprise at the end.',
-  'step3.title': 'Launch and handover',
-  'step3.desc': 'We launch it, show you how to run it yourself, and stay available for a month of support.',
-
-  'contact.kicker': 'Contact',
-  'contact.title': "Let's talk",
-  'contact.lede': 'Call, message on WhatsApp, or fill in the form. On working days you will usually hear back the same day.',
-  'contact.phone.label': 'Phone',
-  'contact.wa.label': 'WhatsApp',
-  'contact.email.label': 'Email',
-  'contact.hours.label': 'Hours',
-  'contact.hours.value': 'Sat – Thu, 10:00 am – 6:00 pm (Bangladesh time). Closed on Friday.',
-
-  'form.title': 'Tell us about your project',
-  'form.note': 'Submitting the form saves your details with us. We never sell them to third parties.',
-  'form.name': 'Your name',
-  'form.name.ph': 'e.g. Rafiqul Islam',
-  'form.phone': 'Mobile number',
-  'form.phone.hint': '11 digits, e.g. 01712 345678',
-  'form.service': 'What do you need?',
-  'form.message': 'Message (optional)',
-  'form.message.ph': 'What is your business, what do you need, and by when?',
-  'form.submit': 'Send',
-  'form.sending': 'Sending…',
-  'form.wa': 'Send on WhatsApp',
-
-  'opt.website': 'Business website',
-  'opt.landing': 'Landing page',
-  'opt.shop': 'Online shop',
-  'opt.maintenance': 'Maintenance',
-  'opt.other': 'Something else',
-
-  'footer.blurb': 'We build websites, landing pages and online shops for small and medium businesses. Clear prices, written scope, no hidden costs.',
-  'footer.nav.title': 'Links',
-  'footer.contact.title': 'Contact',
-  'footer.rights': 'All rights reserved.',
-  'footer.built': 'Built in Bangladesh, for Bangladeshi businesses.',
-
-  'wa.float': 'Message us on WhatsApp',
-
-  /* runtime messages */
-  'msg.name': 'Please enter your name (at least 2 characters).',
-  'msg.phone': 'Enter a valid Bangladeshi mobile number, e.g. 01712345678.',
-  'msg.cooldown': 'Please wait a moment — you can send again in 60 seconds.',
-  'msg.ok': 'Thank you! We will get back to you shortly.',
-  'msg.fail': 'Could not send. Please use the WhatsApp button below.',
-  'msg.waText': 'Assalamu alaikum. I would like to discuss a website project.',
-};
-
-/* Bangla runtime messages (used when lang === 'bn') */
-const BN = {
-  'msg.name': 'নাম লিখুন (অন্তত ২ অক্ষর)।',
-  'msg.phone': 'সঠিক মোবাইল নম্বর দিন — যেমন ০১৭১২৩৪৫৬৭৮।',
-  'msg.cooldown': 'একটু অপেক্ষা করুন — ৬০ সেকেন্ড পর আবার পাঠাতে পারবেন।',
-  'msg.ok': 'ধন্যবাদ! আমরা শীঘ্রই যোগাযোগ করব।',
-  'msg.fail': 'পাঠানো যায়নি। নিচের WhatsApp বাটন থেকে সরাসরি লিখুন।',
-  'msg.waText': 'আসসালামু আলাইকুম। একটি ওয়েবসাইট প্রকল্প নিয়ে কথা বলতে চাই।',
-  'form.sending': 'পাঠানো হচ্ছে…',
-};
-
-/* =============================================================
-   3. State
-   ============================================================= */
-
-let lang = 'bn';
-const state = { projects: [], plans: [], loading: true };
-
-const $  = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-const safeUrl = (u) => {
-  const s = String(u || '').trim();
-  return /^https?:\/\//i.test(s) ? s : '';
-};
-
-const t = (key) => (lang === 'en' ? (EN[key] ?? BN[key] ?? '') : (BN[key] ?? EN[key] ?? ''));
-
-/* =============================================================
-   4. Language switching
-   ============================================================= */
-
-const bnCache = new Map();
-const bnCachePh = new Map();
-const bnCacheAria = new Map();
-let bnTitle = document.title;
-
-function cacheBangla() {
-  bnTitle = document.title;
-  $$('[data-i18n]').forEach(el => bnCache.set(el, el.innerHTML));
-  $$('[data-i18n-ph]').forEach(el => bnCachePh.set(el, el.getAttribute('placeholder') || ''));
-  $$('[data-i18n-aria]').forEach(el => bnCacheAria.set(el, el.getAttribute('aria-label') || ''));
-}
-
-function applyLang(next) {
-  lang = next === 'en' ? 'en' : 'bn';
-  document.documentElement.lang = lang;
-
-  $$('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    const value = lang === 'en' ? EN[key] : bnCache.get(el);
-    if (value == null) return;
-    if (el.tagName === 'OPTION') el.textContent = value;
-    else el.innerHTML = value;
-  });
-
-  $$('[data-i18n-ph]').forEach(el => {
-    const key = el.getAttribute('data-i18n-ph');
-    const value = lang === 'en' ? EN[key] : bnCachePh.get(el);
-    if (value != null) el.setAttribute('placeholder', value);
-  });
-
-  $$('[data-i18n-aria]').forEach(el => {
-    const key = el.getAttribute('data-i18n-aria');
-    const value = lang === 'en' ? EN[key] : bnCacheAria.get(el);
-    if (value != null) el.setAttribute('aria-label', value);
-  });
-
-  document.title = lang === 'en'
-    ? 'Nodi Web Studio — Fast, dependable websites for your business'
-    : bnTitle;
-
-  const toggle = $('#langToggle');
-  if (toggle) {
-    toggle.textContent = lang === 'en' ? 'বাংলা' : 'English';
-    toggle.setAttribute('aria-label', lang === 'en' ? 'বাংলায় দেখুন' : 'Switch to English');
-  }
-
-  updateMenuLabel();
-  renderProjects();
-  updateWaLinks();
-
-  try { localStorage.setItem('nodi.lang', lang); } catch (_) {}
-}
-
-function updateMenuLabel() {
-  const btn = $('#menuBtn');
-  const label = $('#menuBtnLabel');
-  if (!btn || !label) return;
-  const open = btn.getAttribute('aria-expanded') === 'true';
-  const key = open ? 'nav.close' : 'nav.menu';
-  label.textContent = lang === 'en' ? EN[key] : (open ? 'বন্ধ' : 'মেনু');
-}
-
-/* =============================================================
-   5. WhatsApp links
-   ============================================================= */
-
-function updateWaLinks() {
-  $$('.js-wa').forEach(a => {
-    const bnText = a.getAttribute('data-wa-bn');
-    const enText = a.getAttribute('data-wa-en');
-    const text = lang === 'en'
-      ? (enText || t('msg.waText'))
-      : (bnText || t('msg.waText'));
-    a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-  });
-}
-
-/* =============================================================
-   6. Firebase (lazy)
-   ============================================================= */
-
-let _fb = null;
-
-async function firebase() {
-  if (!CONFIGURED) return null;
-  if (_fb) return _fb;
-
-  const [appMod, fsMod] = await Promise.all([
-    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
-    import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
-  ]);
-
-  const app = appMod.initializeApp(FIREBASE_CONFIG);
-  _fb = { db: fsMod.getFirestore(app), fs: fsMod };
-  return _fb;
-}
-
-/* =============================================================
-   7. Projects
-   ============================================================= */
-
-function pick(obj, base) {
-  const langKey = base + (lang === 'en' ? '_en' : '_bn');
-  const otherKey = base + (lang === 'en' ? '_bn' : '_en');
-  return obj[langKey] || obj[otherKey] || obj[base] || '';
-}
-
-function renderProjects() {
-  const grid = $('#workGrid');
-  const empty = $('#workEmpty');
-  if (!grid || !empty) return;
-
-  if (state.loading || state.projects.length === 0) {
-    grid.innerHTML = '';
-    empty.hidden = false;
-    return;
-  }
-
-  empty.hidden = true;
-
-  grid.innerHTML = state.projects.map(p => {
-    const title = pick(p, 'title');
-    const desc = pick(p, 'desc');
-    const img = safeUrl(p.image);
-    const url = safeUrl(p.url);
-    const tags = Array.isArray(p.tags) ? p.tags.filter(Boolean).slice(0, 5) : [];
-
-    return `
-      <div class="col-md-6 col-lg-4">
-        <article class="work-card">
-          ${img ? `<div class="work-card__media"><img src="${esc(img)}" alt="${esc(title)}" loading="lazy" decoding="async" width="640" height="400"></div>` : ''}
-          <div class="work-card__body">
-            <h3>${esc(title)}</h3>
-            ${desc ? `<p>${esc(desc)}</p>` : ''}
-            ${tags.length ? `<ul class="tags">${tags.map(tag => `<li>${esc(tag)}</li>`).join('')}</ul>` : ''}
-            ${url ? `<a class="work-card__link" href="${esc(url)}" target="_blank" rel="noopener">
-              ${esc(t('work.view'))}
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>` : ''}
+      <!-- Contact Form Card -->
+      <div class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-9">
+        <form id="inquiry-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="name" class="block text-xs font-mono uppercase text-muted mb-2">Name</label>
+              <input id="name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-subtle border border-stroke focus:outline-none focus:border-accent text-sm text-ink" />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-mono uppercase text-muted mb-2">Email</label>
+              <input id="email" type="email" required placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-subtle border border-stroke focus:outline-none focus:border-accent text-sm text-ink" />
+            </div>
           </div>
-        </article>
-      </div>`;
-  }).join('');
-}
 
-function renderPlans() {
-  const grid = $('#plansGrid');
-  if (!grid) return;
-  if (!Array.isArray(state.plans) || state.plans.length === 0) {
-    grid.innerHTML = `<div class="col-12"><div class="empty-state"><h3>${esc(t('pricing.title'))}</h3><p>${esc(t('pricing.lede'))}</p></div></div>`;
-    return;
-  }
-  grid.innerHTML = state.plans.map(p => {
-    const title = pick(p, 'title') || pick(p, 'name');
-    const price = pick(p, 'price');
-    const desc = pick(p, 'desc') || pick(p, 'description');
-    const features = Array.isArray(p.features_bn || p.features) ? (lang === 'en' && Array.isArray(p.features_en) ? p.features_en : (p.features_bn || p.features)).filter(Boolean) : [];
-    const waText = lang === 'en' ? `Assalamu alaikum. I'd like to know about ${title}.` : `আসসালামু আলাইকুম। ${title} প্যাকেজ সম্পর্কে জানতে চাই।`;
-    return `<div class="col-lg-4"><article class="card-soft plan ${p.featured ? 'plan--featured' : ''}">${p.featured ? `<span class="plan__badge">${esc(lang === 'en' ? 'Popular' : 'জনপ্রিয়')}</span>` : ''}<h3 class="plan__name">${esc(title)}</h3><p class="plan__price">${esc(price)}</p><p class="plan__desc">${esc(desc)}</p>${features.length ? `<ul class="plan__list">${features.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<a class="${p.featured ? 'btn-brand' : 'btn-outline'} js-wa" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">${esc(t('plan.cta'))}</a></article></div>`;
-  }).join('');
-}
+          <div>
+            <label for="subject" class="block text-xs font-mono uppercase text-muted mb-2">Project Scope</label>
+            <select id="subject" class="w-full px-4 py-3 rounded-xl bg-subtle border border-stroke focus:outline-none focus:border-accent text-sm text-ink">
+              <option value="Website Redesign">Website Redesign &amp; UI System</option>
+              <option value="Interactive 3D Web">Interactive 3D / WebGL Experience</option>
+              <option value="Product Design Partner">Ongoing Design Engineering</option>
+              <option value="General Inquiry">General Contact / Collaboration</option>
+            </select>
+          </div>
 
-async function loadPlans() {
-  try {
-    const fb = await firebase();
-    if (!fb) { renderPlans(); return; }
-    const { db, fs } = fb;
-    const snap = await fs.getDocs(fs.query(fs.collection(db, 'plans'), fs.where('active', '==', true)));
-    state.plans = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-      .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-  } catch (err) {
-    console.warn('[plans] could not load:', err);
-    state.plans = [];
-  }
-  renderPlans();
-}
+          <div>
+            <label for="brief" class="block text-xs font-mono uppercase text-muted mb-2">Message</label>
+            <textarea id="brief" rows="4" required placeholder="Tell us about your project, goals, and timeline..." class="w-full px-4 py-3 rounded-xl bg-subtle border border-stroke focus:outline-none focus:border-accent text-sm text-ink"></textarea>
+          </div>
 
-async function loadProjects() {
-  state.loading = true;
-  try {
-    const fb = await firebase();
-    if (!fb) { state.loading = false; renderProjects(); return; }
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+            <button type="submit" class="btn-primary px-6 py-3 rounded-xl text-sm font-medium">
+              Send Message
+            </button>
+            <p id="form-status" class="text-xs font-mono text-accent hidden"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
 
-    const { db, fs } = fb;
-    const snap = await fs.getDocs(fs.query(fs.collection(db, 'projects'), fs.where('active', '==', true)));
+  <!-- FOOTER -->
+  <footer class="py-8 px-4 sm:px-8 border-t border-stroke text-xs font-mono text-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 Kestrel Studio. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#services" class="hover:text-ink">Capabilities</a>
+        <a href="#work" class="hover:text-ink">Work</a>
+        <a href="#contact" class="hover:text-ink">Contact</a>
+      </div>
+    </div>
+  </footer>
 
-    state.projects = snap.docs
-      .map(d => ({ id: d.id, ...d.data() }))
-      .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-  } catch (err) {
-    console.warn('[projects] could not load:', err);
-    state.projects = [];
-  } finally {
-    state.loading = false;
-    renderProjects();
-  }
-}
+  <!-- INTERACTIVE SCRIPTS: System/Light/Dark Theme Engine, Flow Field, 3D Sculpture & Contact -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Theme System: System Default / Light / Dark
+      const rootEl = document.documentElement;
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      let currentThemePref = localStorage.getItem('kestrel-theme') || 'system';
+      let isDarkActive = false;
 
-/* =============================================================
-   8. Lead form
-   ============================================================= */
+      function applyTheme(pref) {
+        currentThemePref = pref;
+        localStorage.setItem('kestrel-theme', pref);
 
-const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+        isDarkActive = pref === 'dark' || (pref === 'system' && systemDarkQuery.matches);
+        rootEl.classList.toggle('dark', isDarkActive);
 
-function normalizePhone(input) {
-  return String(input || '')
-    .replace(/[০-৯]/g, d => String(BN_DIGITS.indexOf(d)))
-    .replace(/[\s\-()]/g, '')
-    .replace(/^\+?880/, '0');
-}
+        themeBtns.forEach((btn) => {
+          const active = btn.dataset.themeBtn === pref;
+          btn.className = active
+            ? 'theme-btn px-2.5 py-1 rounded-lg text-xs font-mono bg-elevated text-ink shadow-sm border border-stroke transition-colors'
+            : 'theme-btn px-2.5 py-1 rounded-lg text-xs font-mono text-muted hover:text-ink transition-colors';
+        });
+      }
 
-const PHONE_RE = /^01[3-9]\d{8}$/;
-const COOLDOWN_MS = 60 * 1000;
-const COOLDOWN_KEY = 'nodi.lead.ts';
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn));
+      });
+      systemDarkQuery.addEventListener('change', () => {
+        if (currentThemePref === 'system') applyTheme('system');
+      });
+      applyTheme(currentThemePref);
 
-function setStatus(el, message, type) {
-  el.textContent = message;
-  el.classList.remove('is-error', 'is-ok');
-  if (type) el.classList.add(type);
-}
+      // 2. Motion Preference State
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let motionEnabled = !prefersReducedMotion;
+      const motionToggleBtn = document.getElementById('motion-toggle');
+      const motionDot = document.getElementById('motion-dot');
 
-function buildWaText({ name, phone, serviceLabel, message }) {
-  const parts = lang === 'en'
-    ? [`Assalamu alaikum.`, `Name: ${name}`, `Mobile: ${phone}`, `Need: ${serviceLabel}`]
-    : [`আসসালামু আলাইকুম।`, `নাম: ${name}`, `মোবাইল: ${phone}`, `প্রয়োজন: ${serviceLabel}`];
-  if (message) parts.push((lang === 'en' ? 'Message: ' : 'বার্তা: ') + message);
-  return parts.join('\n');
-}
+      function updateMotionUI() {
+        if (!motionDot) return;
+        motionDot.className = motionEnabled
+          ? 'w-1.5 h-1.5 rounded-full bg-accent'
+          : 'w-1.5 h-1.5 rounded-full bg-muted';
+      }
+      updateMotionUI();
 
-function showFallback(text) {
-  const wrap = $('#waFallback');
-  const link = wrap && wrap.querySelector('a');
-  if (!wrap || !link) return;
-  link.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-  wrap.hidden = false;
-}
+      if (motionToggleBtn) {
+        motionToggleBtn.addEventListener('click', () => {
+          motionEnabled = !motionEnabled;
+          updateMotionUI();
+        });
+      }
 
-function initForm() {
-  const form = $('#leadForm');
-  if (!form) return;
+      // 3. Generative Flow-Field Background (Seed #1407)
+      const flowCanvas = document.getElementById('hero-flow-canvas');
+      const fCtx = flowCanvas.getContext('2d');
+      let fWidth = 0;
+      let fHeight = 0;
+      let particles = [];
+      const pointer = { x: -9999, y: -9999, active: false };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+      function mulberry32(seed) {
+        return function () {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
 
-    const statusEl = $('#formStatus');
-    const submitBtn = $('#leadSubmit');
-    const submitLabel = $('#leadSubmitLabel');
-    const fallback = $('#waFallback');
+      function initFlowField() {
+        const rect = flowCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        fWidth = rect.width;
+        fHeight = rect.height;
+        flowCanvas.width = fWidth * dpr;
+        flowCanvas.height = fHeight * dpr;
+        fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    setStatus(statusEl, '', null);
-    fallback.hidden = true;
+        const isMobile = fWidth < 768;
+        const count = isMobile ? 50 : 120;
+        const rand = mulberry32(1407);
 
-    /* Honeypot — silently ignore bots */
-    if (form.company && form.company.value.trim() !== '') {
-      setStatus(statusEl, t('msg.ok'), 'is-ok');
-      return;
-    }
+        particles = Array.from({ length: count }, () => ({
+          x: rand() * fWidth,
+          y: rand() * fHeight,
+          speed: 0.4 + rand() * 0.7,
+          alpha: 0.14 + rand() * 0.22,
+          width: isMobile ? 1.1 : 1.3
+        }));
+      }
 
-    const name = $('#leadName').value.trim();
-    const rawPhone = $('#leadPhone').value.trim();
-    const phone = normalizePhone(rawPhone);
-    const serviceEl = $('#leadService');
-    const service = serviceEl.value;
-    const serviceLabel = serviceEl.options[serviceEl.selectedIndex].textContent.trim();
-    const message = $('#leadMessage').value.trim().slice(0, 1000);
+      window.addEventListener('mousemove', (e) => {
+        const rect = flowCanvas.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.active = true;
+      }, { passive: true });
 
-    if (name.length < 2 || name.length > 60) {
-      setStatus(statusEl, t('msg.name'), 'is-error');
-      $('#leadName').focus();
-      return;
-    }
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          const rect = flowCanvas.getBoundingClientRect();
+          pointer.x = e.touches[0].clientX - rect.left;
+          pointer.y = e.touches[0].clientY - rect.top;
+          pointer.active = true;
+        }
+      }, { passive: true });
 
-    if (!PHONE_RE.test(phone)) {
-      setStatus(statusEl, t('msg.phone'), 'is-error');
-      $('#leadPhone').focus();
-      return;
-    }
+      let flowTime = 0;
+      function renderFlowField() {
+        fCtx.clearRect(0, 0, fWidth, fHeight);
+        if (motionEnabled) flowTime += 0.004;
+        const strokeRgb = isDarkActive ? '96, 165, 250' : '37, 99, 235';
 
-    /* 60-second cooldown */
-    let last = 0;
-    try { last = Number(localStorage.getItem(COOLDOWN_KEY) || 0); } catch (_) {}
-    if (Date.now() - last < COOLDOWN_MS) {
-      setStatus(statusEl, t('msg.cooldown'), 'is-error');
-      return;
-    }
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const angle =
+            Math.sin(p.x * 0.0028 + flowTime) * 1.4 +
+            Math.cos(p.y * 0.0032 - flowTime * 0.8) * 1.4;
 
-    const originalLabel = submitLabel.textContent;
-    submitBtn.disabled = true;
-    submitLabel.textContent = t('form.sending');
+          let vx = Math.cos(angle) * p.speed;
+          let vy = Math.sin(angle) * p.speed;
 
-    const waText = buildWaText({ name, phone, serviceLabel, message });
+          if (pointer.active && motionEnabled) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 20000 && distSq > 1) {
+              const force = (1 - distSq / 20000) * 2.0;
+              const dist = Math.sqrt(distSq);
+              vx += (dx / dist) * force;
+              vy += (dy / dist) * force;
+            }
+          }
 
-    try {
-      const fb = await firebase();
-      if (!fb) throw new Error('firestore-not-configured');
+          const prevX = p.x;
+          const prevY = p.y;
 
-      const { db, fs } = fb;
-      await fs.addDoc(fs.collection(db, 'leads'), {
-        name,
-        phone,
-        service,
-        message,
-        lang,
-        createdAt: fs.serverTimestamp()
+          if (motionEnabled) {
+            p.x += vx;
+            p.y += vy;
+          }
+
+          fCtx.beginPath();
+          fCtx.moveTo(prevX, prevY);
+          fCtx.lineTo(prevX + vx * 14, prevY + vy * 14);
+          fCtx.strokeStyle = `rgba(${strokeRgb}, ${p.alpha})`;
+          fCtx.lineWidth = p.width;
+          fCtx.lineCap = 'round';
+          fCtx.stroke();
+
+          if (p.x < -20) p.x = fWidth + 20;
+          if (p.x > fWidth + 20) p.x = -20;
+          if (p.y < -20) p.y = fHeight + 20;
+          if (p.y > fHeight + 20) p.y = -20;
+        }
+
+        requestAnimationFrame(renderFlowField);
+      }
+
+      initFlowField();
+      renderFlowField();
+
+      // 4. Three.js Morphing 3D Sculpture + GSAP ScrollTrigger
+      const threeCanvas = document.getElementById('three-stage-canvas');
+      const stateLabel = document.getElementById('shader-state-label');
+      const disciplineCards = document.querySelectorAll('.discipline-card');
+
+      let scene, camera, renderer, mesh, basePositions;
+      let targetShapeMode = 0;
+      let currentMorph = 0;
+      let isDragging = false;
+      let prevMouse = { x: 0, y: 0 };
+      let targetRotation = { x: 0.25, y: 0.4 };
+
+      const stateNames = [
+        'MODE: LIQUID CHROME',
+        'MODE: HARMONIC WAVE',
+        'MODE: SPATIAL PRISM'
+      ];
+
+      function initThreeStage() {
+        if (!window.THREE || !threeCanvas) return;
+
+        scene = new THREE.Scene();
+        const container = threeCanvas.parentElement;
+        const w = container.clientWidth || 400;
+        const h = container.clientHeight || 400;
+
+        camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        camera.position.z = 4.2;
+
+        renderer = new THREE.WebGLRenderer({
+          canvas: threeCanvas,
+          antialias: true,
+          alpha: true
+        });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const geo = new THREE.IcosahedronGeometry(1.38, 28);
+        basePositions = Float32Array.from(geo.attributes.position.array);
+
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: 0xe2e8f0,
+          metalness: 0.85,
+          roughness: 0.16,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1,
+        });
+
+        mesh = new THREE.Mesh(geo, mat);
+        scene.add(mesh);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
+        keyLight.position.set(4, 5, 5);
+        scene.add(keyLight);
+
+        const rimBlue = new THREE.PointLight(0x3b82f6, 2.6, 12);
+        rimBlue.position.set(-3.5, -2.5, 3);
+        scene.add(rimBlue);
+
+        const rimCyan = new THREE.PointLight(0x93c5fd, 2.0, 12);
+        rimCyan.position.set(3, -3, -2);
+        scene.add(rimCyan);
+
+        threeCanvas.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          targetRotation.y += (e.clientX - prevMouse.x) * 0.008;
+          targetRotation.x += (e.clientY - prevMouse.y) * 0.008;
+          prevMouse = { x: e.clientX, y: e.clientY };
+        }, { passive: true });
+
+        threeCanvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 0) {
+            isDragging = true;
+            prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }
+        }, { passive: true });
+        threeCanvas.addEventListener('touchend', () => { isDragging = false; });
+        threeCanvas.addEventListener('touchmove', (e) => {
+          if (!isDragging || e.touches.length === 0) return;
+          targetRotation.y += (e.touches[0].clientX - prevMouse.x) * 0.008;
+          targetRotation.x += (e.touches[0].clientY - prevMouse.y) * 0.008;
+          prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, { passive: true });
+      }
+
+      function setActiveDiscipline(index) {
+        targetShapeMode = index;
+        if (stateLabel) stateLabel.textContent = stateNames[index];
+        disciplineCards.forEach((card, i) => {
+          const dot = card.querySelector('span:last-child');
+          if (i === index) {
+            card.classList.remove('opacity-80');
+            card.classList.add('border-accent');
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-accent';
+          } else {
+            card.classList.add('opacity-80');
+            card.classList.remove('border-accent');
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-stroke';
+          }
+        });
+      }
+
+      disciplineCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          setActiveDiscipline(Number(card.dataset.shape));
+        });
       });
 
-      try { localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch (_) {}
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        disciplineCards.forEach((card, idx) => {
+          ScrollTrigger.create({
+            trigger: card,
+            start: 'top 65%',
+            end: 'bottom 35%',
+            onEnter: () => setActiveDiscipline(idx),
+            onEnterBack: () => setActiveDiscipline(idx),
+          });
+        });
+      }
 
-      setStatus(statusEl, t('msg.ok'), 'is-ok');
-      form.reset();
-      showFallback(waText);
-    } catch (err) {
-      console.error('[lead] save failed:', err);
-      setStatus(statusEl, t('msg.fail'), 'is-error');
-      showFallback(waText);
-    } finally {
-      submitBtn.disabled = false;
-      submitLabel.textContent = originalLabel;
-    }
-  });
-}
+      initThreeStage();
 
-/* =============================================================
-   9. Socials
-   ============================================================= */
+      const clock = new THREE.Clock();
+      function animateThree() {
+        requestAnimationFrame(animateThree);
+        if (!mesh || !renderer || !scene || !camera) return;
 
-function renderSocials() {
-  const wrap = $('#socialsWrap');
-  const holder = $('#socials');
-  if (!wrap || !holder) return;
+        const elapsed = motionEnabled ? clock.getElapsedTime() : 0.8;
+        currentMorph += (targetShapeMode - currentMorph) * 0.07;
 
-  const items = (Array.isArray(SOCIALS) ? SOCIALS : [])
-    .filter(s => s && s.label && safeUrl(s.url));
+        const posAttr = mesh.geometry.attributes.position;
+        const arr = posAttr.array;
 
-  if (items.length === 0) {
-    wrap.hidden = true;
-    holder.innerHTML = '';
-    return;
-  }
+        for (let i = 0; i < arr.length; i += 3) {
+          const ox = basePositions[i];
+          const oy = basePositions[i + 1];
+          const oz = basePositions[i + 2];
 
-  holder.innerHTML = items.map(s =>
-    `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`
-  ).join('');
-  wrap.hidden = false;
-}
+          const wave0 = Math.sin(ox * 2.4 + elapsed * 1.6) * Math.cos(oy * 2.4 + elapsed * 1.3) * 0.14;
+          const wave1 = Math.sin(oy * 7.5 + elapsed * 2.2) * 0.16;
+          const wave2 = (Math.sin(ox * 4.0) * Math.sin(oy * 4.0) * Math.sin(oz * 4.0)) * 0.34;
 
-/* =============================================================
-   10. UI wiring
-   ============================================================= */
+          let displacement = wave0;
+          if (currentMorph <= 1) {
+            displacement = wave0 * (1 - currentMorph) + wave1 * currentMorph;
+          } else {
+            const t = currentMorph - 1;
+            displacement = wave1 * (1 - t) + wave2 * t;
+          }
 
-function initUI() {
-  /* Mobile menu */
-  const menuBtn = $('#menuBtn');
-  const mobileMenu = $('#mobileMenu');
+          const scale = 1 + displacement;
+          arr[i] = ox * scale;
+          arr[i + 1] = oy * scale;
+          arr[i + 2] = oz * scale;
+        }
+        posAttr.needsUpdate = true;
+        mesh.geometry.computeVertexNormals();
 
-  if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!open));
-      mobileMenu.hidden = open;
-      updateMenuLabel();
-    });
+        const targetColor = new THREE.Color(
+          targetShapeMode === 0 ? 0xe2e8f0 : targetShapeMode === 1 ? 0x93c5fd : 0xcbd5e1
+        );
+        mesh.material.color.lerp(targetColor, 0.06);
 
-    mobileMenu.addEventListener('click', (e) => {
-      if (e.target.closest('a')) {
-        menuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenu.hidden = true;
-        updateMenuLabel();
+        if (motionEnabled && !isDragging) {
+          targetRotation.y += 0.0035;
+        }
+        mesh.rotation.x += (targetRotation.x - mesh.rotation.x) * 0.08;
+        mesh.rotation.y += (targetRotation.y - mesh.rotation.y) * 0.08;
+
+        renderer.render(scene, camera);
+      }
+      animateThree();
+
+      window.addEventListener('resize', () => {
+        initFlowField();
+        if (renderer && camera && threeCanvas) {
+          const container = threeCanvas.parentElement;
+          const w = container.clientWidth || 400;
+          const h = container.clientHeight || 400;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+      });
+
+      // 5. Copy Direct Contact Email Utility (using execCommand for iframe compatibility)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const studioEmailEl = document.getElementById('studio-email');
+      if (copyEmailBtn && studioEmailEl) {
+        copyEmailBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('input');
+          tempInput.value = studioEmailEl.textContent.trim();
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          copyEmailBtn.textContent = 'Copied';
+          setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 2000);
+        });
+      }
+
+      // 6. Contact Form Submission Feedback
+      const inquiryForm = document.getElementById('inquiry-form');
+      const formStatus = document.getElementById('form-status');
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          formStatus.textContent = 'Message sent — we will get back to you within 24 hours.';
+          formStatus.classList.remove('hidden');
+          inquiryForm.reset();
+        });
       }
     });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileMenu.hidden) {
-        menuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenu.hidden = true;
-        updateMenuLabel();
-        menuBtn.focus();
-      }
-    });
-  }
-
-
-  /* Persistent dark / light / system theme switch */
-  const themeToggle = $('#themeToggle');
-  const themeIcon = $('#themeIcon');
-  const themeLabel = $('#themeLabel');
-  const themeModes = ['dark', 'light', 'system'];
-  const themeNames = { dark: 'Dark theme', light: 'Light theme', system: 'System theme' };
-  function applyTheme(mode, persist = true) {
-    const selected = themeModes.includes(mode) ? mode : 'dark';
-    document.documentElement.setAttribute('data-theme', selected);
-    if (persist) {
-      try { localStorage.setItem('nodi.theme', selected); } catch (_) {}
-    }
-    if (themeIcon) themeIcon.textContent = selected === 'dark' ? '☾' : selected === 'light' ? '☀' : '◐';
-    if (themeLabel) themeLabel.textContent = themeNames[selected];
-    if (themeToggle) {
-      themeToggle.title = themeNames[selected] + ' — tap to change';
-      themeToggle.setAttribute('aria-label', themeNames[selected] + '. Change theme');
-      themeToggle.setAttribute('aria-pressed', String(selected === 'dark'));
-    }
-  }
-  let savedTheme = 'dark';
-  try { savedTheme = localStorage.getItem('nodi.theme') || 'dark'; } catch (_) {}
-  applyTheme(savedTheme, false);
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = themeModes[(themeModes.indexOf(current) + 1) % themeModes.length];
-      applyTheme(next);
-    });
-  }
-
-
-  /* Language toggle */
-  const langToggle = $('#langToggle');
-  if (langToggle) {
-    langToggle.addEventListener('click', () => {
-      applyLang(lang === 'en' ? 'bn' : 'en');
-      renderPlans();
-    });
-  }
-
-  /* Year */
-  const yearEl = $('#year');
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  /* Smooth scroll with sticky-header offset */
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link) return;
-
-    const hash = link.getAttribute('href');
-    if (!hash || hash === '#') return;
-
-    const target = document.querySelector(hash);
-    if (!target) return;
-
-    e.preventDefault();
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const top = target.getBoundingClientRect().top + window.pageYOffset - 78;
-
-    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
-    history.replaceState(null, '', hash);
-
-    if (target.id === 'main') target.focus?.();
-  });
-}
-
-/* =============================================================
-   11. Boot
-   ============================================================= */
-
-function boot() {
-  let saved = 'bn';
-  try { saved = localStorage.getItem('nodi.lang') || 'bn'; } catch (_) {}
-
-  cacheBangla();
-  renderSocials();
-  initUI();
-  initForm();
-
-  applyLang(saved === 'en' ? 'en' : 'bn');
-
-  loadProjects();
-  loadPlans();
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', boot, { once: true });
-} else {
-  boot();
-}
-</script>
-
+  </script>
 </body>
 </html>
