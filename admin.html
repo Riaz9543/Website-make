@@ -1,2 +1,839 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d5535"><title>Nodi Web Studio — Admin</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
-:root{font-family:'Hind Siliguri',sans-serif;color:#0f241a;background:#f4f7f5}*{box-sizing:border-box}body{margin:0}.bar{background:#fff;border-bottom:1px solid #dbe3de;padding:15px max(20px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center}.bar a{color:#0d5535}.wrap{max-width:1050px;margin:35px auto;padding:0 18px}h1{font-size:34px;margin:0}h2{font-size:22px;margin:0 0 15px}.muted{color:#607067;font-size:14px}.panel{background:white;border:1px solid #dbe3de;border-radius:14px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:600}input,textarea{font:inherit;width:100%;padding:11px;border:1px solid #cbd8d0;border-radius:8px;background:#fff}textarea{min-height:90px}button{font:inherit;border:0;border-radius:8px;background:#0d5535;color:#fff;padding:10px 16px;font-weight:600;cursor:pointer}button.secondary{background:#e6f0ea;color:#073a23}button.danger{background:#b3261e}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.entry{padding:13px 0;border-top:1px solid #e9eeeb;display:flex;justify-content:space-between;gap:12px;align-items:center}.entry strong{display:block}.entry small{color:#607067}.status{margin-top:10px;color:#0d5535;white-space:pre-wrap}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}@media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.entry{align-items:flex-start;flex-direction:column}}</style><script type="module" src="/admin.js"></script></head><body><header class="bar"><strong>নদী ওয়েব স্টুডিও · Admin</strong><a href="/">View website ↗</a></header><main class="wrap"><h1>Website manager</h1><p class="muted">Manage published portfolio projects and pricing plans. Only your Firebase admin account should have access.</p><section id="loginPanel" class="panel"><h2>Admin sign in</h2><div class="grid"><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div></div><div class="actions"><button id="loginBtn">Sign in</button></div><p id="loginStatus" class="status"></p></section><div id="dashboard" class="hidden"><section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2>Projects</h2><button class="secondary" id="newProject">New project</button></div><div id="projectsList"></div></section><section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2>Plans / Pricing</h2><button class="secondary" id="newPlan">New plan</button></div><div id="plansList"></div></section><section class="panel hidden" id="editor"><h2 id="editorTitle">Edit content</h2><div id="projectFields" class="grid hidden"><div class="field"><label>Project title (Bangla)</label><input id="p_title_bn"></div><div class="field"><label>Project title (English)</label><input id="p_title_en"></div><div class="field"><label>Description (Bangla)</label><textarea id="p_desc_bn"></textarea></div><div class="field"><label>Description (English)</label><textarea id="p_desc_en"></textarea></div><div class="field"><label>Image URL</label><input id="p_image" type="url"></div><div class="field"><label>Project URL</label><input id="p_url" type="url"></div><div class="field"><label>Tags (comma separated)</label><input id="p_tags"></div><div class="field"><label>Display order (lower first)</label><input id="p_order" type="number" value="1"></div></div><div id="planFields" class="grid hidden"><div class="field"><label>Plan name (Bangla)</label><input id="pl_title_bn"></div><div class="field"><label>Plan name (English)</label><input id="pl_title_en"></div><div class="field"><label>Description (Bangla)</label><textarea id="pl_desc_bn"></textarea></div><div class="field"><label>Description (English)</label><textarea id="pl_desc_en"></textarea></div><div class="field"><label>Price (Bangla)</label><input id="pl_price_bn" placeholder="৳ ১২,০০০ থেকে"></div><div class="field"><label>Price (English)</label><input id="pl_price_en" placeholder="From ৳12,000"></div><div class="field"><label>Features (Bangla, one per line)</label><textarea id="pl_features_bn"></textarea></div><div class="field"><label>Features (English, one per line)</label><textarea id="pl_features_en"></textarea></div><div class="field"><label>Display order</label><input id="pl_order" type="number" value="1"></div><div class="field check"><label><input id="pl_featured" type="checkbox"> Mark as featured</label></div></div><div class="actions"><button id="saveItem">Save</button><button class="secondary" id="cancelEdit">Cancel</button></div><p id="editorStatus" class="status"></p></section><div class="actions"><button class="secondary" id="refreshBtn">Refresh</button><button class="danger" id="logoutBtn">Sign out</button></div><p id="mainStatus" class="status"></p></div></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin Panel — Nodi Studio</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0C0E">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2F3F5'/%3E%3Cpath d='M16 6 26 25h-5.2L16 15.6 11.2 25H6L16 6Z' fill='%230B0C0E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0B0C0E;
+  --surface:#121418;
+  --surface-alt:#191C22;
+  --ink:#F2F3F5;
+  --ink-2:#B5BAC4;
+  --muted:#7D8492;
+  --line:#22262E;
+  --line-strong:#313744;
+  --accent:#D97757;
+  --accent-ink:#0B0C0E;
+  --ok:#34D399;
+  --err:#F87171;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --max:1200px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+@media (max-width:640px){.container{width:calc(100% - 28px)}}
+.is-hidden{display:none!important}
+
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,12,14,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.96rem}
+.brand-mark{width:26px;height:26px}
+.brand-tag{
+  font-family:var(--font-mono);font-size:.68rem;color:var(--accent);
+  padding:2px 8px;border:1px solid rgba(217,119,87,.35);border-radius:4px;
+}
+.topbar-actions{display:flex;gap:10px;align-items:center}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:40px;padding:0 16px;border-radius:6px;
+  font-size:.86rem;font-weight:500;white-space:nowrap;
+  transition:background .15s,border-color .15s;
+}
+.btn-primary{background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.btn-primary:hover{background:#DCDFE5}
+.btn-secondary{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn-secondary:hover{background:var(--surface-alt)}
+.btn-accent{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);font-weight:600}
+.btn-accent:hover{background:#E58869}
+.btn-danger{background:transparent;color:var(--err);border:1px solid rgba(248,113,113,.35)}
+.btn-danger:hover{background:rgba(248,113,113,.12)}
+.btn-sm{min-height:34px;padding:0 12px;font-size:.8rem}
+
+.main{padding:36px 0 80px}
+.page-head{margin-bottom:24px}
+.page-head h1{font-size:clamp(1.6rem,3vw,2.1rem)}
+.page-head p{color:var(--muted);font-size:.9rem;margin-top:4px}
+
+.auth-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;
+  padding:16px 20px;margin-bottom:24px;
+}
+.auth-info{font-size:.86rem;color:var(--ink-2)}
+.auth-info strong{color:var(--ink)}
+.auth-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.auth-form input{
+  min-height:38px;padding:6px 12px;border-radius:6px;
+  background:var(--bg);border:1px solid var(--line-strong);font-size:.85rem;
+}
+
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;
+  border-bottom:1px solid var(--line);padding-bottom:14px;
+}
+.tab{
+  padding:8px 15px;border-radius:6px;font-size:.86rem;font-weight:500;color:var(--muted);
+}
+.tab:hover{color:var(--ink);background:var(--surface)}
+.tab.active{background:var(--ink);color:var(--bg)}
+
+.panel{display:none}
+.panel.active{display:block}
+
+.grid-2{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+  gap:24px;align-items:start;
+}
+@media (max-width:940px){.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:24px;
+}
+.card h2{font-size:1.12rem;margin-bottom:4px}
+.card .sub{font-size:.85rem;color:var(--muted);margin-bottom:18px}
+
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.field-row{grid-template-columns:1fr}}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{
+  font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--muted);
+}
+.field label em{font-style:normal;text-transform:none;letter-spacing:0}
+.field input,.field select,.field textarea{
+  width:100%;min-height:42px;padding:9px 12px;
+  background:var(--bg);border:1px solid var(--line-strong);border-radius:6px;
+  font-size:.9rem;color:var(--ink);outline:none;
+}
+.field textarea{min-height:96px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink-2)}
+
+.check-row{display:flex;align-items:center;gap:9px;margin-bottom:14px;font-size:.88rem;color:var(--ink-2);cursor:pointer}
+.check-row input{width:17px;height:17px;accent-color:var(--accent)}
+
+.item-list{display:grid;gap:10px}
+.item-row{
+  background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;
+  padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.item-title{font-weight:600;font-size:.94rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item-sub{font-size:.82rem;color:var(--muted);margin-top:3px}
+.item-actions{display:flex;gap:6px;flex-shrink:0}
+
+.pill{
+  font-family:var(--font-mono);font-size:.64rem;padding:2px 7px;border-radius:4px;
+  background:var(--surface-alt);color:var(--ink-2);border:1px solid var(--line-strong);
+}
+.pill.ok{color:var(--ok);border-color:rgba(52,211,153,.35)}
+.pill.accent{color:var(--accent);border-color:rgba(217,119,87,.4)}
+
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line-strong);border-radius:8px}
+
+.toast{
+  position:fixed;right:20px;bottom:20px;z-index:200;
+  background:var(--surface);border:1px solid var(--line-strong);
+  color:var(--ink);padding:12px 18px;border-radius:8px;
+  font-size:.86rem;box-shadow:0 12px 32px rgba(0,0,0,.45);
+  display:none;max-width:380px;
+}
+.toast.show{display:block}
+.toast.ok{border-color:rgba(52,211,153,.5)}
+.toast.err{border-color:rgba(248,113,113,.5);color:#FECDD3}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#F2F3F5"/>
+        <path d="M16 6 26 25h-5.2L16 15.6 11.2 25H6L16 6Z" fill="#0B0C0E"/>
+      </svg>
+      <span>Nodi Studio</span>
+      <span class="brand-tag">ADMIN</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-secondary btn-sm" type="button" id="reloadBtn">Sync from server</button>
+      <a class="btn btn-primary btn-sm" href="index.html">← View website</a>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="container">
+    <div class="page-head">
+      <h1>Studio Admin Panel</h1>
+      <p>Manage projects, pricing plans, website copy, coupon codes, and Discord notifications.</p>
+    </div>
+
+    <div class="auth-bar">
+      <div class="auth-info" id="authStatus"><strong>Firebase:</strong> Checking connection…</div>
+      <form class="auth-form" id="authForm">
+        <input id="authEmail" type="email" placeholder="Admin email" autocomplete="email">
+        <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+        <button class="btn btn-secondary btn-sm" type="submit" id="authLoginBtn">Sign in</button>
+        <button class="btn btn-danger btn-sm is-hidden" type="button" id="authLogoutBtn">Sign out</button>
+      </form>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" data-tab="projects">Projects</button>
+      <button class="tab" type="button" data-tab="plans">Plans</button>
+      <button class="tab" type="button" data-tab="content">Website Content</button>
+      <button class="tab" type="button" data-tab="coupons">Coupon Codes</button>
+      <button class="tab" type="button" data-tab="discord">Discord</button>
+    </div>
+
+    <!-- PROJECTS -->
+    <section class="panel active" id="panel-projects">
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="projFormTitle">Add Project</h2>
+          <p class="sub">Saved to Firestore `projects` collection.</p>
+          <form id="projectForm">
+            <input type="hidden" id="projId">
+            <div class="field-row">
+              <div class="field"><label for="projTitle">Title</label><input id="projTitle" type="text" required placeholder="Project title"></div>
+              <div class="field"><label for="projCategory">Category</label><input id="projCategory" type="text" placeholder="Web Application"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="projYear">Year</label><input id="projYear" type="text" placeholder="2026"></div>
+              <div class="field"><label for="projOrder">Sort Order</label><input id="projOrder" type="number" value="0"></div>
+            </div>
+            <div class="field"><label for="projTags">Tags <em>(comma separated)</em></label><input id="projTags" type="text" placeholder="React, WebGL, UI/UX"></div>
+            <div class="field"><label for="projImage">Image URL</label><input id="projImage" type="url" placeholder="https://..."></div>
+            <div class="field"><label for="projUrl">Live URL</label><input id="projUrl" type="url" placeholder="https://..."></div>
+            <div class="field"><label for="projDesc">Description</label><textarea id="projDesc" placeholder="Project summary"></textarea></div>
+            <label class="check-row"><input type="checkbox" id="projActive" checked><span>Published on website</span></label>
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-accent btn-sm" type="submit">Save project</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="projResetBtn">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>All Projects</h2>
+          <p class="sub">Edit or delete existing projects.</p>
+          <div class="item-list" id="projectList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="panel" id="panel-plans">
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="planFormTitle">Add Plan</h2>
+          <p class="sub">Saved to Firestore `plans` collection.</p>
+          <form id="planForm">
+            <input type="hidden" id="planId">
+            <div class="field-row">
+              <div class="field"><label for="planTitle">Plan Name</label><input id="planTitle" type="text" required placeholder="Landing Page Sprint"></div>
+              <div class="field"><label for="planPrice">Price Label</label><input id="planPrice" type="text" required placeholder="৳45,000 or Custom quote"></div>
+            </div>
+            <div class="field"><label for="planOrder">Sort Order</label><input id="planOrder" type="number" value="0"></div>
+            <div class="field"><label for="planDesc">Description</label><textarea id="planDesc" placeholder="Who this plan is for"></textarea></div>
+            <div class="field"><label for="planFeatures">Features <em>(one per line)</em></label><textarea id="planFeatures" placeholder="Custom responsive design&#10;Firebase integration"></textarea></div>
+            <label class="check-row"><input type="checkbox" id="planFeatured"><span>Highlight as Recommended</span></label>
+            <label class="check-row"><input type="checkbox" id="planActive" checked><span>Published on website</span></label>
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-accent btn-sm" type="submit">Save plan</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="planResetBtn">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>All Plans</h2>
+          <p class="sub">Manage pricing tiers and features.</p>
+          <div class="item-list" id="planList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBSITE CONTENT -->
+    <section class="panel" id="panel-content">
+      <div class="card">
+        <h2>Website Content</h2>
+        <p class="sub">Every headline, description, service, principle, and contact detail is editable. Saved to Firestore `site_content/main`.</p>
+        <form id="contentForm">
+          <div class="field-row">
+            <div class="field"><label for="cms_brand_name">Brand Name</label><input id="cms_brand_name" name="brand_name" type="text"></div>
+            <div class="field"><label for="cms_brand_tagline">Header Tagline</label><input id="cms_brand_tagline" name="brand_tagline" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_hero_kicker">Hero Kicker</label><input id="cms_hero_kicker" name="hero_kicker" type="text"></div>
+            <div class="field"><label for="cms_studio_practice">Studio Practice</label><input id="cms_studio_practice" name="studio_practice" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_hero_title_lead">Hero Headline (Main)</label><input id="cms_hero_title_lead" name="hero_title_lead" type="text"></div>
+            <div class="field"><label for="cms_hero_title_accent">Hero Headline (Accent)</label><input id="cms_hero_title_accent" name="hero_title_accent" type="text"></div>
+          </div>
+          <div class="field"><label for="cms_hero_lede">Hero Description</label><textarea id="cms_hero_lede" name="hero_lede"></textarea></div>
+          <div class="field-row">
+            <div class="field"><label for="cms_hero_cta_primary">Hero Primary CTA</label><input id="cms_hero_cta_primary" name="hero_cta_primary" type="text"></div>
+            <div class="field"><label for="cms_hero_cta_secondary">Hero Secondary CTA</label><input id="cms_hero_cta_secondary" name="hero_cta_secondary" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_work_heading">Work Heading</label><input id="cms_work_heading" name="work_heading" type="text"></div>
+            <div class="field"><label for="cms_work_lede">Work Subtitle</label><input id="cms_work_lede" name="work_lede" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_services_heading">Services Heading</label><input id="cms_services_heading" name="services_heading" type="text"></div>
+            <div class="field"><label for="cms_services_lede">Services Subtitle</label><input id="cms_services_lede" name="services_lede" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_service_1_title">Service 1 Title</label><input id="cms_service_1_title" name="service_1_title" type="text"></div>
+            <div class="field"><label for="cms_service_1_desc">Service 1 Description</label><input id="cms_service_1_desc" name="service_1_desc" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_service_2_title">Service 2 Title</label><input id="cms_service_2_title" name="service_2_title" type="text"></div>
+            <div class="field"><label for="cms_service_2_desc">Service 2 Description</label><input id="cms_service_2_desc" name="service_2_desc" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_service_3_title">Service 3 Title</label><input id="cms_service_3_title" name="service_3_title" type="text"></div>
+            <div class="field"><label for="cms_service_3_desc">Service 3 Description</label><input id="cms_service_3_desc" name="service_3_desc" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_service_4_title">Service 4 Title</label><input id="cms_service_4_title" name="service_4_title" type="text"></div>
+            <div class="field"><label for="cms_service_4_desc">Service 4 Description</label><input id="cms_service_4_desc" name="service_4_desc" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_pricing_heading">Pricing Heading</label><input id="cms_pricing_heading" name="pricing_heading" type="text"></div>
+            <div class="field"><label for="cms_pricing_lede">Pricing Subtitle</label><input id="cms_pricing_lede" name="pricing_lede" type="text"></div>
+          </div>
+          <div class="field"><label for="cms_about_heading">About Heading</label><input id="cms_about_heading" name="about_heading" type="text"></div>
+          <div class="field"><label for="cms_about_p1">About Paragraph 1</label><textarea id="cms_about_p1" name="about_p1"></textarea></div>
+          <div class="field"><label for="cms_about_p2">About Paragraph 2</label><textarea id="cms_about_p2" name="about_p2"></textarea></div>
+          <div class="field"><label for="cms_about_p3">About Paragraph 3</label><textarea id="cms_about_p3" name="about_p3"></textarea></div>
+          <div class="field-row">
+            <div class="field"><label for="cms_contact_heading">Contact Heading</label><input id="cms_contact_heading" name="contact_heading" type="text"></div>
+            <div class="field"><label for="cms_contact_lede">Contact Subtitle</label><input id="cms_contact_lede" name="contact_lede" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_contact_email">Contact Email</label><input id="cms_contact_email" name="contact_email" type="email"></div>
+            <div class="field"><label for="cms_contact_phone">Phone / WhatsApp</label><input id="cms_contact_phone" name="contact_phone" type="text"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="cms_response_time">Response Time</label><input id="cms_response_time" name="response_time" type="text"></div>
+            <div class="field"><label for="cms_footer_location">Footer Location</label><input id="cms_footer_location" name="footer_location" type="text"></div>
+          </div>
+          <div class="field"><label for="cms_footer_desc">Footer Description</label><input id="cms_footer_desc" name="footer_desc" type="text"></div>
+          <button class="btn btn-accent" type="submit">Save website content</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- COUPONS -->
+    <section class="panel" id="panel-coupons">
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="couponFormTitle">Add Coupon Code</h2>
+          <p class="sub">Saved to Firestore `coupons` collection.</p>
+          <form id="couponForm">
+            <input type="hidden" id="couponId">
+            <div class="field-row">
+              <div class="field"><label for="couponCode">Code</label><input id="couponCode" type="text" required placeholder="LAUNCH20" style="text-transform:uppercase;font-family:var(--font-mono)"></div>
+              <div class="field">
+                <label for="couponType">Discount Type</label>
+                <select id="couponType">
+                  <option value="percent">Percentage (%)</option>
+                  <option value="fixed">Fixed Amount (৳)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="couponValue">Value</label><input id="couponValue" type="number" min="1" required placeholder="20"></div>
+              <div class="field"><label for="couponNote">Note / Terms</label><input id="couponNote" type="text" placeholder="Valid on first sprint"></div>
+            </div>
+            <label class="check-row"><input type="checkbox" id="couponActive" checked><span>Active</span></label>
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-accent btn-sm" type="submit">Save coupon</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="couponResetBtn">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>All Coupons</h2>
+          <p class="sub">Active coupons are validated on `index.html`.</p>
+          <div class="item-list" id="couponList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCORD -->
+    <section class="panel" id="panel-discord">
+      <div class="card" style="max-width:720px">
+        <h2>Discord Webhook Integration</h2>
+        <p class="sub">Notify a Discord channel whenever a visitor submits an inquiry. Saved to Firestore `settings/integrations`.</p>
+        <form id="discordForm">
+          <div class="field"><label for="discordWebhook">Discord Webhook URL</label><input id="discordWebhook" type="url" placeholder="https://discord.com/api/webhooks/..."></div>
+          <div class="field"><label for="discordBotName">Bot Display Name</label><input id="discordBotName" type="text" placeholder="Nodi Studio Bot"></div>
+          <label class="check-row"><input type="checkbox" id="discordEnabled"><span>Enable Discord notifications</span></label>
+          <label class="check-row"><input type="checkbox" id="discordIncludeCoupon" checked><span>Include applied coupon code in embed</span></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-accent btn-sm" type="submit">Save Discord settings</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="testDiscordBtn">Send test message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {
+  getFirestore, collection, doc, getDoc, getDocs,
+  addDoc, setDoc, updateDoc, deleteDoc
+} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAy3_WqLCwqXHVbMdhBvIZM6dUftKaR5Bc",
+  authDomain: "oyal-788b7.firebaseapp.com",
+  databaseURL: "https://oyal-788b7-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "oyal-788b7",
+  storageBucket: "oyal-788b7.firebasestorage.app",
+  messagingSenderId: "390714436383",
+  appId: "1:390714436383:web:067c76c0d9e951f1941e2a",
+  measurementId: "G-81RR23386E"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const DEFAULT_CONTENT = {
+  brand_name: 'Nodi Studio',
+  brand_tagline: 'Design + Engineering',
+  hero_kicker: 'Independent studio · Est. 2023',
+  studio_practice: 'Design & Front-end Engineering',
+  hero_title_lead: 'Websites and product interfaces built to',
+  hero_title_accent: 'ship, not just pitch.',
+  hero_lede: 'Nodi Studio pairs interface design with front-end engineering. We build fast marketing sites, interactive 3D web experiences, and production web apps.',
+  hero_cta_primary: 'See selected work',
+  hero_cta_secondary: 'Start a project',
+  work_heading: 'Projects loaded from our studio archive.',
+  work_lede: 'Every engagement combines design and front-end implementation under one roof.',
+  services_heading: 'Four disciplines, one integrated team.',
+  services_lede: 'No handoff gaps between visual designers and developers. The people shaping the layout are the ones writing the code.',
+  service_1_title: 'Website Development',
+  service_1_desc: 'Fast, accessible, semantic websites built cleanly from scratch so your brand loads instantly and ranks properly.',
+  service_2_title: 'Interactive 3D & Motion',
+  service_2_desc: 'Purposeful Canvas and WebGL scenes with strict performance budgets and graceful fallbacks on low-power devices.',
+  service_3_title: 'UI/UX & Design Systems',
+  service_3_desc: 'Clear product flows, typography scales, and reusable component libraries that help engineering teams move faster.',
+  service_4_title: 'Web Applications',
+  service_4_desc: 'Custom dashboards, client portals, and interactive tools wired to real data via Firebase, REST, or modern backends.',
+  pricing_heading: 'Ways to work together.',
+  pricing_lede: 'Every project is scoped in writing after a short discovery call.',
+  about_heading: 'Small team, direct communication, zero agency bloat.',
+  about_p1: 'Nodi Studio is an independent design and engineering practice. We partner with founders, product leads, and growing teams to turn rough ideas into reliable websites and web applications.',
+  about_p2: 'Good software feels obvious in hindsight: clear hierarchy, fast page loads, honest copy, and interfaces that respect the user\'s time. We skip decorative filler and focus on the details that earn trust.',
+  about_p3: 'You work directly with the people designing and building your product—from first sketch to production deploy.',
+  contact_heading: 'Tell us what you\'re building.',
+  contact_lede: 'Share a short overview of your project, timeline, and goals. We reply within one business day with next steps or a few clarifying questions.',
+  contact_email: 'ru3129514@gmail.com',
+  contact_phone: '+880 1936 244635',
+  response_time: 'Within 1 business day',
+  footer_location: 'Worldwide',
+  footer_desc: 'Independent web design and engineering practice building clear websites, interactive experiences, and web applications.'
+};
+
+const state = { projects: [], plans: [], coupons: [], content: {}, discord: {} };
+const $ = id => document.getElementById(id);
+function esc(v){
+  return String(v ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function showToast(msg, type = 'ok'){
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = `toast show ${type}`;
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { t.className = 'toast'; }, 3500);
+}
+
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${target}`));
+  });
+});
+
+const ADMIN_UID = 'qoCXrgauwzg4n8LLQHkuYC5YCOj1';
+
+onAuthStateChanged(auth, user => {
+  if(user && user.uid === ADMIN_UID){
+    $('authStatus').innerHTML = `<strong>Authorized admin:</strong> ${esc(user.email || user.uid)}`;
+    $('authEmail').classList.add('is-hidden');
+    $('authPassword').classList.add('is-hidden');
+    $('authLoginBtn').classList.add('is-hidden');
+    $('authLogoutBtn').classList.remove('is-hidden');
+    loadAll();
+  } else {
+    if(user) signOut(auth).catch(() => {});
+    $('authStatus').innerHTML = `<strong>Access restricted:</strong> Sign in with the authorized admin account.`;
+    $('authEmail').classList.remove('is-hidden');
+    $('authPassword').classList.remove('is-hidden');
+    $('authLoginBtn').classList.remove('is-hidden');
+    $('authLogoutBtn').classList.add('is-hidden');
+  }
+});
+
+$('authForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  try{
+    await signInWithEmailAndPassword(auth, $('authEmail').value.trim(), $('authPassword').value);
+    showToast('Signed in.');
+  }catch(err){ showToast(err.message || 'Sign in failed.', 'err'); }
+});
+$('authLogoutBtn')?.addEventListener('click', async () => {
+  await signOut(auth);
+  showToast('Signed out.');
+});
+
+async function loadAll(){
+  try{
+    const [projSnap, planSnap, couponSnap, contentSnap, discordSnap] = await Promise.all([
+      getDocs(collection(db, 'projects')),
+      getDocs(collection(db, 'plans')),
+      getDocs(collection(db, 'coupons')),
+      getDoc(doc(db, 'site_content', 'main')),
+      getDoc(doc(db, 'settings', 'integrations'))
+    ]);
+
+    state.projects = projSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    state.plans = planSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    state.coupons = (couponSnap.docs || []).map(d => ({ id: d.id, ...d.data() }));
+    state.content = contentSnap && contentSnap.exists() ? (contentSnap.data() || {}) : {};
+    state.discord = discordSnap && discordSnap.exists() ? (discordSnap.data() || {}) : {};
+
+    renderLists();
+    fillContentForm();
+    fillDiscordForm();
+  }catch(err){
+    showToast(err.message || 'Unable to fetch Firestore data. Check that this account UID is authorized.', 'err');
+  }
+}
+
+$('reloadBtn')?.addEventListener('click', async () => {
+  await loadAll();
+  showToast('Synced with Firestore.');
+});
+
+function renderLists(){
+  $('projectList').innerHTML = state.projects.length ? state.projects.map(p => `
+    <div class="item-row">
+      <div>
+        <div class="item-title">
+          ${esc(p.title_en || p.title_bn || 'Untitled')}
+          <span class="pill ${p.active !== false ? 'ok' : ''}">${p.active !== false ? 'Published' : 'Hidden'}</span>
+        </div>
+        <div class="item-sub">${esc(p.category || 'Project')} · Order ${Number(p.order) || 0}</div>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-secondary btn-sm" type="button" data-edit-proj="${esc(p.id)}">Edit</button>
+        <button class="btn btn-danger btn-sm" type="button" data-del-proj="${esc(p.id)}">Delete</button>
+      </div>
+    </div>
+  `).join('') : `<div class="empty">No projects in Firestore yet.</div>`;
+
+  $('planList').innerHTML = state.plans.length ? state.plans.map(p => `
+    <div class="item-row">
+      <div>
+        <div class="item-title">
+          ${esc(p.title_en || p.title_bn || 'Untitled')}
+          ${p.featured ? '<span class="pill accent">Recommended</span>' : ''}
+          <span class="pill ${p.active !== false ? 'ok' : ''}">${p.active !== false ? 'Published' : 'Hidden'}</span>
+        </div>
+        <div class="item-sub">${esc(p.price_en || p.price_bn || 'Custom')} · Order ${Number(p.order) || 0}</div>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-secondary btn-sm" type="button" data-edit-plan="${esc(p.id)}">Edit</button>
+        <button class="btn btn-danger btn-sm" type="button" data-del-plan="${esc(p.id)}">Delete</button>
+      </div>
+    </div>
+  `).join('') : `<div class="empty">No plans in Firestore yet.</div>`;
+
+  $('couponList').innerHTML = state.coupons.length ? state.coupons.map(c => `
+    <div class="item-row">
+      <div>
+        <div class="item-title">
+          <span style="font-family:var(--font-mono)">${esc(c.code)}</span>
+          <span class="pill accent">${c.type === 'fixed' ? '৳' + esc(c.value) : esc(c.value) + '%'} OFF</span>
+          <span class="pill ${c.active !== false ? 'ok' : ''}">${c.active !== false ? 'Active' : 'Inactive'}</span>
+        </div>
+        <div class="item-sub">${esc(c.note || 'No terms')}</div>
+      </div>
+      <div class="item-actions">
+        <button class="btn btn-secondary btn-sm" type="button" data-edit-coupon="${esc(c.id)}">Edit</button>
+        <button class="btn btn-danger btn-sm" type="button" data-del-coupon="${esc(c.id)}">Delete</button>
+      </div>
+    </div>
+  `).join('') : `<div class="empty">No coupon codes yet.</div>`;
+}
+
+function fillContentForm(){
+  const merged = { ...DEFAULT_CONTENT, ...state.content };
+  Array.from($('contentForm').elements).forEach(el => {
+    if(el.name && merged[el.name] !== undefined) el.value = merged[el.name];
+  });
+}
+function fillDiscordForm(){
+  $('discordWebhook').value = state.discord.webhookUrl || '';
+  $('discordBotName').value = state.discord.botName || 'Nodi Studio Bot';
+  $('discordEnabled').checked = Boolean(state.discord.enabled);
+  $('discordIncludeCoupon').checked = state.discord.includeCoupon !== false;
+}
+
+$('projectList')?.addEventListener('click', async e => {
+  const editId = e.target.closest('[data-edit-proj]')?.dataset.editProj;
+  const delId = e.target.closest('[data-del-proj]')?.dataset.delProj;
+  if(editId){
+    const p = state.projects.find(x => x.id === editId);
+    if(!p) return;
+    $('projId').value = p.id;
+    $('projFormTitle').textContent = 'Edit Project';
+    $('projTitle').value = p.title_en || p.title_bn || '';
+    $('projCategory').value = p.category || '';
+    $('projYear').value = p.year || '';
+    $('projOrder').value = Number(p.order) || 0;
+    $('projTags').value = Array.isArray(p.tags) ? p.tags.join(', ') : '';
+    $('projImage').value = p.image || '';
+    $('projUrl').value = p.url || '';
+    $('projDesc').value = p.desc_en || p.desc_bn || '';
+    $('projActive').checked = p.active !== false;
+  } else if(delId){
+    try{
+      await deleteDoc(doc(db, 'projects', delId));
+      state.projects = state.projects.filter(x => x.id !== delId);
+      renderLists();
+      showToast('Project deleted.');
+    }catch(err){ showToast(err.message || 'Delete failed.', 'err'); }
+  }
+});
+
+$('planList')?.addEventListener('click', async e => {
+  const editId = e.target.closest('[data-edit-plan]')?.dataset.editPlan;
+  const delId = e.target.closest('[data-del-plan]')?.dataset.delPlan;
+  if(editId){
+    const p = state.plans.find(x => x.id === editId);
+    if(!p) return;
+    $('planId').value = p.id;
+    $('planFormTitle').textContent = 'Edit Plan';
+    $('planTitle').value = p.title_en || p.title_bn || '';
+    $('planPrice').value = p.price_en || p.price_bn || '';
+    $('planOrder').value = Number(p.order) || 0;
+    $('planDesc').value = p.desc_en || p.desc_bn || '';
+    const feats = Array.isArray(p.features_en) && p.features_en.length ? p.features_en : (p.features_bn || []);
+    $('planFeatures').value = feats.join('\n');
+    $('planFeatured').checked = p.featured === true;
+    $('planActive').checked = p.active !== false;
+  } else if(delId){
+    try{
+      await deleteDoc(doc(db, 'plans', delId));
+      state.plans = state.plans.filter(x => x.id !== delId);
+      renderLists();
+      showToast('Plan deleted.');
+    }catch(err){ showToast(err.message || 'Delete failed.', 'err'); }
+  }
+});
+
+$('couponList')?.addEventListener('click', async e => {
+  const editId = e.target.closest('[data-edit-coupon]')?.dataset.editCoupon;
+  const delId = e.target.closest('[data-del-coupon]')?.dataset.delCoupon;
+  if(editId){
+    const c = state.coupons.find(x => x.id === editId);
+    if(!c) return;
+    $('couponId').value = c.id;
+    $('couponFormTitle').textContent = 'Edit Coupon Code';
+    $('couponCode').value = c.code || '';
+    $('couponType').value = c.type || 'percent';
+    $('couponValue').value = c.value || '';
+    $('couponNote').value = c.note || '';
+    $('couponActive').checked = c.active !== false;
+  } else if(delId){
+    try{
+      await deleteDoc(doc(db, 'coupons', delId));
+      state.coupons = state.coupons.filter(x => x.id !== delId);
+      renderLists();
+      showToast('Coupon deleted.');
+    }catch(err){ showToast(err.message || 'Delete failed.', 'err'); }
+  }
+});
+
+function resetProj(){ $('projId').value = ''; $('projFormTitle').textContent = 'Add Project'; $('projectForm').reset(); $('projActive').checked = true; }
+function resetPlan(){ $('planId').value = ''; $('planFormTitle').textContent = 'Add Plan'; $('planForm').reset(); $('planActive').checked = true; }
+function resetCoupon(){ $('couponId').value = ''; $('couponFormTitle').textContent = 'Add Coupon Code'; $('couponForm').reset(); $('couponActive').checked = true; }
+$('projResetBtn')?.addEventListener('click', resetProj);
+$('planResetBtn')?.addEventListener('click', resetPlan);
+$('couponResetBtn')?.addEventListener('click', resetCoupon);
+
+$('projectForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('projId').value.trim();
+  const payload = {
+    title_en: $('projTitle').value.trim(),
+    category: $('projCategory').value.trim(),
+    year: $('projYear').value.trim(),
+    order: Number($('projOrder').value) || 0,
+    tags: $('projTags').value.split(',').map(s => s.trim()).filter(Boolean),
+    image: $('projImage').value.trim(),
+    url: $('projUrl').value.trim(),
+    desc_en: $('projDesc').value.trim(),
+    active: $('projActive').checked
+  };
+  try{
+    if(id){
+      await updateDoc(doc(db, 'projects', id), payload);
+      state.projects = state.projects.map(p => p.id === id ? { id, ...payload } : p);
+    } else {
+      const ref = await addDoc(collection(db, 'projects'), payload);
+      state.projects.push({ id: ref.id, ...payload });
+    }
+    state.projects.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    renderLists();
+    resetProj();
+    showToast('Project saved.');
+  }catch(err){ showToast(err.message || 'Save failed.', 'err'); }
+});
+
+$('planForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('planId').value.trim();
+  const payload = {
+    title_en: $('planTitle').value.trim(),
+    price_en: $('planPrice').value.trim(),
+    order: Number($('planOrder').value) || 0,
+    desc_en: $('planDesc').value.trim(),
+    features_en: $('planFeatures').value.split('\n').map(s => s.trim()).filter(Boolean),
+    featured: $('planFeatured').checked,
+    active: $('planActive').checked
+  };
+  try{
+    if(id){
+      await updateDoc(doc(db, 'plans', id), payload);
+      state.plans = state.plans.map(p => p.id === id ? { id, ...payload } : p);
+    } else {
+      const ref = await addDoc(collection(db, 'plans'), payload);
+      state.plans.push({ id: ref.id, ...payload });
+    }
+    state.plans.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    renderLists();
+    resetPlan();
+    showToast('Plan saved.');
+  }catch(err){ showToast(err.message || 'Save failed.', 'err'); }
+});
+
+$('contentForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const payload = {};
+  Array.from(e.target.elements).forEach(el => { if(el.name) payload[el.name] = el.value.trim(); });
+  try{
+    await setDoc(doc(db, 'site_content', 'main'), payload, { merge: true });
+    state.content = payload;
+    showToast('Website content saved.');
+  }catch(err){ showToast(err.message || 'Save failed.', 'err'); }
+});
+
+$('couponForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('couponId').value.trim();
+  const payload = {
+    code: $('couponCode').value.trim().toUpperCase(),
+    type: $('couponType').value,
+    value: Number($('couponValue').value) || 0,
+    note: $('couponNote').value.trim(),
+    active: $('couponActive').checked
+  };
+  try{
+    if(id){
+      await updateDoc(doc(db, 'coupons', id), payload);
+      state.coupons = state.coupons.map(c => c.id === id ? { id, ...payload } : c);
+    } else {
+      const ref = await addDoc(collection(db, 'coupons'), payload);
+      state.coupons.push({ id: ref.id, ...payload });
+    }
+    renderLists();
+    resetCoupon();
+    showToast('Coupon saved.');
+  }catch(err){ showToast(err.message || 'Save failed.', 'err'); }
+});
+
+$('discordForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const payload = {
+    webhookUrl: $('discordWebhook').value.trim(),
+    botName: $('discordBotName').value.trim() || 'Nodi Studio Bot',
+    enabled: $('discordEnabled').checked,
+    includeCoupon: $('discordIncludeCoupon').checked
+  };
+  try{
+    await setDoc(doc(db, 'settings', 'integrations'), payload, { merge: true });
+    state.discord = payload;
+    showToast('Discord settings saved.');
+  }catch(err){ showToast(err.message || 'Save failed.', 'err'); }
+});
+
+$('testDiscordBtn')?.addEventListener('click', async () => {
+  const url = $('discordWebhook').value.trim();
+  if(!url){ showToast('Enter a Discord webhook URL first.', 'err'); return; }
+  try{
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: $('discordBotName').value.trim() || 'Nodi Studio Bot',
+        embeds: [{ title: 'Nodi Studio — Webhook Test', color: 14251863, description: 'Test notification from admin.html', timestamp: new Date().toISOString() }]
+      })
+    });
+    if(!res.ok) throw new Error(`Discord returned ${res.status}`);
+    showToast('Test message sent to Discord.');
+  }catch(err){ showToast(err.message || 'Webhook test failed.', 'err'); }
+});
+
+</script>
+</body>
+</html>
