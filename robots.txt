@@ -5,6 +5,8 @@ Disallow: /admin.html
 Disallow: /admin.js
 Disallow: /firebase-config.js
 
+# AI-powered search and answer-engine crawlers
+# These rules permit search discovery; GPTBot and ClaudeBot below remain blocked from model training.
 # Search crawlers
 User-agent: OAI-SearchBot
 Allow: /
