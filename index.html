@@ -258,6 +258,10 @@ body.menu-open .menu-toggle span::after{top:0;transform:rotate(-45deg)}
 .work-card:hover{border-color:var(--ink-2);transform:translateY(-2px)}
 .work-media{position:relative;aspect-ratio:4/3;background:var(--surface-alt);overflow:hidden;border-bottom:1px solid var(--line)}
 .work-media img{width:100%;height:100%;object-fit:cover}
+.stylematch-media{isolation:isolate}
+.stylematch-image-label{position:absolute;left:18px;bottom:18px;z-index:2;padding:7px 11px;border:1px solid rgba(255,255,255,.24);border-radius:4px;background:rgba(11,12,14,.76);backdrop-filter:blur(8px);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;color:#f2f3f5}
+.work-media.image-fallback{display:grid;place-items:center;background:radial-gradient(circle at 70% 25%,#29483e 0,#17251f 42%,#121418 78%)}
+.work-media.image-fallback::after{content:'STYLEMATCH AI · VIRTUAL TRY-ON';font-family:var(--font-mono);font-size:.78rem;letter-spacing:.1em;color:#d6e5d8;text-align:center;padding:24px}
 .work-body{padding:24px;display:flex;flex-direction:column;flex:1}
 .work-meta{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -435,6 +439,7 @@ body.menu-open .menu-toggle span::after{top:0;transform:rotate(-45deg)}
     <nav class="nav" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
+      <a href="/ai-website-builder">AI Builder</a>
       <a href="#pricing">Pricing</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -454,6 +459,7 @@ body.menu-open .menu-toggle span::after{top:0;transform:rotate(-45deg)}
   <nav aria-label="Mobile">
     <a href="#work">Work</a>
     <a href="#services">Services</a>
+    <a href="/ai-website-builder">AI Builder</a>
     <a href="#pricing">Pricing</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
@@ -520,14 +526,9 @@ body.menu-open .menu-toggle span::after{top:0;transform:rotate(-45deg)}
 
       <div class="work-grid" id="workGrid">
         <article class="work-card">
-          <div class="work-media">
-            <div style="width:100%;height:100%;display:grid;place-items:center;padding:28px;text-align:center;background:radial-gradient(circle at 70% 25%,#29483e 0,#17251f 35%,#121418 75%)">
-              <div>
-                <span style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;color:#b5c9bb">AI · FASHION TECHNOLOGY</span>
-                <div style="font-size:clamp(1.7rem,4vw,3rem);font-weight:600;letter-spacing:-.06em;margin-top:14px">StyleMatch AI</div>
-                <p style="font-size:.82rem;color:#b5bac4;margin-top:8px">Virtual try-on for fashion retail</p>
-              </div>
-            </div>
+          <div class="work-media stylematch-media">
+            <img src="https://images.unsplash.com/photo-1687103445012-083ef9ab6d80?auto=format&fit=crop&w=1200&q=80" alt="Fashion model wearing a green overshirt, showing a virtual outfit preview concept for StyleMatch AI" loading="eager" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.onerror=null;this.remove();this.parentElement.classList.add('image-fallback')">
+            <span class="stylematch-image-label">AI VIRTUAL TRY-ON</span>
           </div>
           <div class="work-body">
             <div class="work-meta"><span>AI Product · Bangladesh</span><span>2026</span></div>
@@ -955,9 +956,14 @@ function renderProjects(projects){
     const year = p.year || '';
     const image = safeUrl(p.image);
     const url = safeUrl(p.url);
+    const isStyleMatch = /stylematch|virtual.?try.?on/i.test([title, category, ...tags].join(' '));
+    const styleMatchFallback = 'https://images.unsplash.com/photo-1687103445012-083ef9ab6d80?auto=format&fit=crop&w=1200&q=80';
+    const imageMarkup = image
+      ? `<div class="work-media ${isStyleMatch ? 'stylematch-media' : ''}"><img src="${esc(image)}" alt="${esc(title)}" loading="lazy" ${isStyleMatch ? `onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1687103445012-083ef9ab6d80?auto=format&fit=crop&w=1200&q=80';this.parentElement.classList.add('stylematch-media')"` : `onerror="this.onerror=null;this.remove()"`}> ${isStyleMatch ? '<span class="stylematch-image-label">AI VIRTUAL TRY-ON</span>' : ''}</div>`
+      : (isStyleMatch ? `<div class="work-media stylematch-media"><img src="${styleMatchFallback}" alt="${esc(title)} — virtual try-on preview" loading="lazy" onerror="this.onerror=null;this.remove();this.parentElement.classList.add('image-fallback')"><span class="stylematch-image-label">AI VIRTUAL TRY-ON</span></div>` : '');
     return `
       <article class="work-card">
-        ${image ? `<div class="work-media"><img src="${esc(image)}" alt="${esc(title)}" loading="lazy"></div>` : ''}
+        ${imageMarkup}
         <div class="work-body">
           <div class="work-meta"><span>${esc(category)}</span>${year ? `<span>${esc(year)}</span>` : ''}</div>
           <h3>${esc(title)}</h3>
