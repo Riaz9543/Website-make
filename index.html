@@ -33,8 +33,6 @@
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -924,7 +922,7 @@ function applyWebsiteContent(data){
       const plans = planRes.value.docs
         .map(d => ({ id: d.id, ...d.data() }))
         .filter(p => {
-          const rawPrice = String(p.price_en || p.price_bn || '').replace(/[^\\d.]/g, '');
+          const rawPrice = String(p.price_en || p.price_bn || '').replace(/[^\d.]/g, '');
           const amount = Number(rawPrice);
           return Number.isFinite(amount) && amount >= 100 && amount <= 2000;
         })
